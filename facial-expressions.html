@@ -10,7 +10,7 @@
 <style>
 
 body{--hot:#ec2a79}
-.band{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.band{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 var(--pad);padding:0;list-style:none}
 .band li{position:relative;aspect-ratio:1/1.32;display:grid;place-items:center;border-block:1.5px solid #0c0d10}.band svg{width:86%;overflow:visible}.band path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .band .e{transition:transform .12s linear}.band span{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:650;font-size:clamp(13px,1.2vw,17px)}
 .say{padding:clamp(24px,3vw,46px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(28px,5vw,90px);align-items:end}
@@ -19,8 +19,8 @@ body{--hot:#ec2a79}
 .chart h3{margin-bottom:14px}.b{display:grid;gap:3px;margin-bottom:12px;font-size:15.5px}.b div{height:44px;background:#eceef1;position:relative}.b i{position:absolute;inset:0 auto 0 0;background:#b9bec7;transition:width .55s cubic-bezier(.2,.8,.2,1)}.b.win i{background:var(--heat)}
 .b u{position:absolute;left:12px;top:50%;translate:0 -50%;text-decoration:none;font-weight:800;font-size:19px;font-stretch:115%}.b.win u{color:#fff}
 .curve{background:#ffb021;--soft:#3d2a04;--track:#0c0d10;--paper:#ffb021}
-#cv{width:100%;height:clamp(260px,32vw,440px);margin-top:clamp(20px,3vw,40px);overflow:visible}#cv text{font-size:15px;font-weight:600}
-.gap{margin-top:8px;align-items:end}#gap{display:block;font-weight:850;font-stretch:125%;font-size:clamp(3rem,8vw,8rem);line-height:1.12;letter-spacing:-.05em}.gap .small{font-size:18px;color:#0c0d10}
+#cv{width:100%;height:clamp(240px,23vw,320px);margin-top:clamp(20px,3vw,40px);overflow:visible}#cv text{font-size:15px;font-weight:600}
+.gap{margin-top:8px;align-items:end}#gap{display:block;font-weight:850;font-stretch:125%;font-size:clamp(2.40rem,4.96vw,4.96rem);line-height:1.12;letter-spacing:-.05em}.gap .small{font-size:18px;color:#0c0d10}
 @media(max-width:860px){.say,.chart{grid-template-columns:minmax(0,1fr)}.band{grid-template-columns:repeat(4,minmax(0,1fr))}.band li{aspect-ratio:1}.band li:first-child{grid-column:span 2;aspect-ratio:2}.band li:first-child svg{width:43%}.band span{bottom:4px}}
 
 </style>

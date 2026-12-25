@@ -14,10 +14,10 @@
 <style>
 /* White paper, black ink. Colour belongs to the work, and to the edge where noise turns into a picture. */
 @font-face{font-family:"Mona Sans";src:url(mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
-:root{color-scheme:light;--paper:#fff;--ink:#0c0d10;--soft:#565b64;--line:#d5d8dd;--violet:#4b1fb8;--pad:clamp(18px,3.4vw,52px)}
+:root{color-scheme:light;--paper:#fff;--ink:#0c0d10;--soft:#565b64;--line:#d5d8dd;--violet:#4b1fb8;--pad:max(clamp(18px,3.4vw,52px),calc((100vw - 1200px)/2))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 a:hover{color:var(--violet)}
 :focus-visible{outline:3px solid var(--violet);outline-offset:4px;border-radius:2px}
@@ -42,65 +42,64 @@ a:hover{color:var(--violet)}
 
 <main>
 <style>
-.field{position:relative;width:100%;aspect-ratio:1440/470;overflow:hidden;touch-action:pan-y;cursor:crosshair}
-.field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.line{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 14px;margin:6px 0 0;padding:0 var(--pad);list-style:none}
-.line button{position:relative;display:block;width:100%;min-height:44px;padding:13px 0 6px;border:0;background:none;color:var(--soft);font:400 14px/1.35 "Mona Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
-.line button::before,.line button::after{content:"";position:absolute;top:0;left:0;height:4px;width:100%;background:var(--line)}
-.line button::after{width:calc(var(--p,0)*100%);background:linear-gradient(90deg,#4b1fb8,#ec2a79 55%,#ffb021)}
-.line b{display:flex;align-items:center;gap:7px;font-weight:700;font-stretch:110%;font-size:17px;line-height:1.2;color:var(--ink);margin-bottom:2px}
-.line b img{width:20px;height:20px;border-radius:5px}
-.line .note{display:block}
-.line [aria-current=true]{color:var(--ink)}
-.line button:hover b{color:var(--violet)}
-.ctl{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:4px var(--pad) 0}
-.ctl a,.ctl button{min-height:44px;display:inline-flex;align-items:center;font:600 15px/1.2 "Mona Sans",system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
-.ctl button:hover{color:var(--violet)}
-@media(max-width:900px){
-  .line{grid-auto-columns:172px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none}
-  .line::-webkit-scrollbar{display:none}.line li{scroll-snap-align:start}
-}
-@media(max-width:700px){.field{aspect-ratio:390/300}}
-
-.say{padding:clamp(14px,1.8vw,28px) var(--pad) clamp(40px,6vw,88px)}
-h1{margin:0;font-weight:820;font-stretch:125%;font-size:clamp(2.05rem,6.7vw,7.6rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
-h1 span{display:block}
-.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px clamp(28px,6vw,110px);margin-top:clamp(18px,2.4vw,36px);align-items:start}
-.intro p{margin:0;max-width:62ch;font-size:clamp(17px,1.35vw,20px)}
-.links{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;padding:0;list-style:none}
-.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.links .main{background:var(--ink);color:var(--paper);padding:0 20px;text-decoration:none}
+/* The first screen: who I am, then the noise, then the timeline, all without scrolling. */
+.first{display:grid;grid-template:"h intro" minmax(auto,1fr) "field field" minmax(0,26vw) "line line" auto "ctl ctl" auto/minmax(0,1.62fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);height:clamp(560px,calc(100svh - 58px),760px)}
+h1{grid-area:h;align-self:end;margin:0;padding:clamp(6px,1.6vh,20px) 0 0 var(--pad);font-weight:820;font-stretch:125%;font-size:clamp(1.9rem,3.55vw,3.35rem);line-height:1.02;letter-spacing:-.033em}
+h1 span{display:block;text-wrap:balance}
+.intro{grid-area:intro;align-self:end;display:grid;gap:8px;padding:clamp(6px,1.6vh,20px) var(--pad) 0 0}
+.intro p{margin:0;font-size:16px;line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px}
+.links .main{background:var(--ink);color:var(--paper);min-height:38px;margin:3px 0;padding:0 15px;text-decoration:none}
 .links .main:hover{background:var(--violet);color:#fff}
-@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+.field{grid-area:field;position:relative;width:100%;min-height:0;margin-top:clamp(12px,2.2vh,24px);overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.line{grid-area:line;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 14px;margin:0;padding:0 var(--pad);list-style:none}
+.line button{position:relative;display:block;width:100%;min-height:44px;padding:11px 0 4px;border:0;background:none;color:var(--soft);font:400 13.5px/1.35 "Mona Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
+.line button::before,.line button::after{content:"";position:absolute;top:0;left:0;height:3px;width:100%;background:var(--line)}
+.line button::after{width:calc(var(--p,0)*100%);background:linear-gradient(90deg,#4b1fb8,#ec2a79 55%,#ffb021)}
+.line b{display:flex;align-items:center;gap:6px;font-weight:680;font-size:14.5px;line-height:1.25;color:var(--ink);white-space:nowrap}
+.line b img{width:17px;height:17px;border-radius:4px}
+.line [aria-current=true] b,.line button:hover b{color:var(--violet)}
+.ctl{grid-area:ctl;display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;padding:0 var(--pad) 6px;font-size:14.5px}
+.ctl a,.ctl button{min-height:44px;display:inline-flex;align-items:center;font:600 14.5px/1.2 "Mona Sans",system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.ctl button:hover{color:var(--violet)}
+@media(max-width:1000px){
+  .line{grid-auto-columns:max-content;gap:0 22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none}
+  .line::-webkit-scrollbar{display:none}.line li{scroll-snap-align:start;min-width:130px}
+}
+@media(max-width:800px){
+  .first{display:flex;flex-direction:column;height:auto}
+  h1{order:0;align-self:stretch;padding:8px var(--pad) 0;font-size:clamp(1.35rem,6.5vw,3rem)}
+  .field{height:clamp(200px,58vw,340px);flex:none;margin-top:16px}.line,.ctl{order:2}.field{order:1}.intro{order:3;align-self:stretch;padding:10px var(--pad) 34px}
+}
 </style>
-<section aria-label="Timeline of my projects">
-  <div class="field" id="field"><canvas id="gl" role="img" aria-label="Noise that forms into a picture from each project on the timeline"></canvas></div>
-  <ol class="line" id="line"></ol>
-  <div class="ctl"><a id="see" href="#research">See this project</a><button id="hold" type="button">Pause</button></div>
-</section>
-
-<section class="say">
+<section class="first" aria-label="Introduction and timeline of my projects">
   <h1><span>I teach machines to see.</span><span>Then I teach them to draw.</span></h1>
   <div class="intro">
-    <p>I’m an AI researcher and builder in Islamabad, Pakistan, working on generative vision. I built Comiker, which makes comics, and Drawlore, which makes narrated doodle videos. My paper proposes AAF, a metric that compares where a classifier finds disease in two sets of chest X-rays. I’m open to Master’s programmes, research and AI roles.</p>
+    <p>I’m an AI researcher and builder in Islamabad, Pakistan. I made Comiker and Drawlore, and wrote a paper on judging generated X-rays. I’m open to Master’s programmes, research and AI roles.</p>
     <ul class="links">
       <li><a class="main" href="https://doi.org/10.5281/zenodo.24461167">Read the paper</a></li>
       <li><a href="cv.html">My CV</a></li>
       <li><a href="https://github.com/ijazzia7">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></li>
-      <li><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a></li>
     </ul>
   </div>
+  <div class="field" id="field"><canvas id="gl" role="img" aria-label="Noise that forms into a picture from each project on the timeline"></canvas></div>
+  <ol class="line" id="line"></ol>
+  <div class="ctl"><span id="now"></span><a id="see" href="#research">See this project</a><button id="hold" type="button">Pause</button></div>
 </section>
 
+
+
 <style>
-.wrap{padding:clamp(56px,8vw,120px) var(--pad);scroll-margin-top:0}
-h2{margin:0;font-weight:800;font-stretch:122%;font-size:clamp(1.8rem,4.1vw,4.3rem);line-height:1.02;letter-spacing:-.028em;text-wrap:balance;max-width:19ch}
+.wrap{padding:clamp(46px,5vw,78px) var(--pad);scroll-margin-top:0}
+h2{margin:0;font-weight:800;font-stretch:122%;font-size:clamp(1.62rem,2.54vw,2.67rem);line-height:1.02;letter-spacing:-.028em;text-wrap:balance;max-width:19ch}
 .logo{width:clamp(52px,5.4vw,84px);height:clamp(52px,5.4vw,84px);border-radius:22%;display:block;flex:none}
 .brand{display:flex;gap:clamp(14px,1.8vw,28px);align-items:flex-start}
 @media(max-width:520px){.brand{flex-direction:column}}
-h3{margin:0;font-weight:760;font-stretch:114%;font-size:clamp(1.3rem,2vw,1.9rem);line-height:1.12;letter-spacing:-.012em;text-wrap:balance}
-.lead{font-size:clamp(17px,1.35vw,20px);max-width:60ch;margin:0}
+h3{margin:0;font-weight:760;font-stretch:114%;font-size:clamp(1.17rem,1.24vw,1.38rem);line-height:1.12;letter-spacing:-.012em;text-wrap:balance}
+.lead{font-size:clamp(16.5px,1.25vw,18px);max-width:60ch;margin:0}
 .gos{display:flex;flex-wrap:wrap;gap:0 26px}.small{font-size:15px;color:var(--soft);max-width:62ch;margin:0}
 .go{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .pill{min-height:44px;padding:8px 16px;border:1.5px solid currentColor;background:none;color:inherit;font:600 15px/1.2 "Mona Sans",system-ui,sans-serif;cursor:pointer}
@@ -153,10 +152,11 @@ h3{margin:0;font-weight:760;font-stretch:114%;font-size:clamp(1.3rem,2vw,1.9rem)
 
 <style>
 .train{background:#000;color:#fff;--soft:#b3b8c0}
-.train .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px)}
+.train .grid{align-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px)}
 .xr{aspect-ratio:1;background:url(img/training.jpg) 0 0/800% 300%}
-.train .foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px clamp(28px,5vw,90px);margin-top:26px;align-items:start}
-.train output{display:block;font-weight:820;font-stretch:122%;font-size:clamp(1.8rem,4.1vw,4rem);line-height:1;letter-spacing:-.03em}
+.train .foot{display:grid;gap:18px;margin-top:26px;align-items:start}
+@media(min-width:861px){.train{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 clamp(28px,4vw,60px);align-items:center}.train .foot{margin:0}}
+.train output{display:block;font-weight:820;font-stretch:122%;font-size:clamp(1.62rem,2.54vw,2.48rem);line-height:1;letter-spacing:-.03em}
 .train label{display:block;font-weight:600;margin:16px 0 0}
 input[type=range]{appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0;display:block}
 input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,#4b1fb8,#ec2a79 55%,#ffb021)}
@@ -166,7 +166,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 .train :focus-visible{outline-color:#ffb021}
 .train .txt{display:grid;gap:14px}
 .train .txt p{margin:0;max-width:62ch}
-@media(max-width:800px){.train .foot{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <section class="wrap train" aria-label="Generated X-rays during training">
   <div class="grid" id="xrs" role="img" aria-label="Three generated chest X-rays at the chosen training step"><div class="xr"></div><div class="xr"></div><div class="xr"></div></div>
@@ -189,9 +189,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 .flood .map{width:100%;height:auto;display:block;margin-bottom:clamp(8px,2vw,28px)}
 .flood .low{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(28px,5vw,90px);align-items:start}
 .flood .txt{display:grid;gap:18px}
-.flood figure{margin:0}.flood figure img{width:100%;max-width:440px;height:auto;display:block}
+.flood figure{margin:0}.flood figure img{width:100%;max-width:320px;height:auto;display:block}
 .flood figcaption{font-size:14px;color:var(--soft);margin-top:10px}
-@media(min-width:901px){.flood .map{width:76%;margin-bottom:-11%;margin-left:24%}.flood h2{max-width:11ch}.flood .lead{max-width:50ch}.flood{position:relative}.flood .low{position:relative}.flood .low .txt{padding-top:2%}.flood figure{padding-top:15%}}
+@media(min-width:901px){.flood .map{width:60%;margin-bottom:-13%;margin-left:40%}.flood h2{max-width:11ch}.flood .lead{max-width:50ch}.flood{position:relative}.flood .low{position:relative}.flood .low .txt{padding-top:2%}.flood figure{padding-top:15%}}
 @media(max-width:900px){.flood .low{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="wrap flood" id="flood">
@@ -210,11 +210,11 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 <style>
 .more h2{margin-bottom:clamp(26px,3.4vw,48px)}
 .list{margin:0;padding:0;list-style:none;display:grid;gap:clamp(30px,3.6vw,52px)}
-.list li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px clamp(24px,4vw,64px);align-items:center}
+.list li{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:18px clamp(24px,4vw,64px);align-items:center}
 .tile{position:relative;aspect-ratio:16/8;overflow:hidden;background:#0c0d10}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .5s}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,10,.9),rgba(6,6,10,.5) 45%,rgba(6,6,10,.12))}
-.tile h3{position:absolute;z-index:1;left:clamp(16px,2vw,28px);right:16px;bottom:clamp(14px,1.8vw,24px);color:#fff;font-size:clamp(1.5rem,2.9vw,2.9rem);font-weight:800;font-stretch:122%;line-height:1.02;letter-spacing:-.025em}
+.tile h3{position:absolute;z-index:1;left:clamp(16px,2vw,28px);right:16px;bottom:clamp(14px,1.8vw,24px);color:#fff;font-size:clamp(1.35rem,1.80vw,1.80rem);font-weight:800;font-stretch:122%;line-height:1.02;letter-spacing:-.025em}
 .tile.own::after{content:none}.tile.own img{filter:none!important}.tile.dark{background:#fff;outline:1.5px solid var(--ink);outline-offset:-1.5px}.tile.dark h3{color:var(--ink)}
 .tile .wipe{clip-path:inset(0 0 0 50%);transition:clip-path .8s cubic-bezier(.2,.8,.2,1)}.list li:hover .wipe,.list li:focus-within .wipe{clip-path:inset(0 0 0 0)}
 @media(hover:hover){.tile img{filter:grayscale(1)}.list li:hover .tile img,.list li:focus-within .tile img{filter:none}}
@@ -241,7 +241,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 .draw{background:#fdfdfb;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:28px clamp(28px,5vw,90px);align-items:center;color:#1d2333}
 .draw .txt{display:grid;gap:20px;justify-items:start}
 .draw h2 mark{background:none;color:inherit}
-.draw video{width:100%;max-width:600px;aspect-ratio:4/5;display:block;justify-self:center;background:#fdfdfb}
+.draw video{width:100%;max-width:400px;aspect-ratio:4/5;display:block;justify-self:center;background:#fdfdfb}
 .draw .row{display:flex;flex-wrap:wrap;gap:8px}
 .draw .pill[aria-pressed=true]{background:#1d2333;border-color:#1d2333;color:#fff}
 .draw .sound{background:#f3a41c;border-color:#f3a41c;color:#1d2333}
@@ -271,10 +271,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 .comic .head{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px clamp(28px,5vw,90px);align-items:end}
 .comic a:hover{color:#f5c842}.comic :focus-visible{outline-color:#f5c842}
 .strip{display:flex;gap:clamp(14px,1.8vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:clamp(28px,4vw,52px) var(--pad) 18px;margin:0;list-style:none;scrollbar-color:#f5c842 #2a221a}
-.strip li{flex:0 0 min(78vw,420px);scroll-snap-align:start}
+.strip li{flex:0 0 min(70vw,280px);scroll-snap-align:start}
 .strip img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .strip p{margin:12px 0 0;max-width:38ch}
-.strip .ask{display:flex;flex-direction:column;justify-content:center;background:#f5c842;color:#0a0705;aspect-ratio:3/4;padding:clamp(20px,2.4vw,34px);font-weight:760;font-stretch:112%;font-size:clamp(1.4rem,2.2vw,2.05rem);line-height:1.14;letter-spacing:-.015em}
+.strip .ask{display:flex;flex-direction:column;justify-content:center;background:#f5c842;color:#0a0705;aspect-ratio:3/4;padding:clamp(20px,2.4vw,34px);font-weight:760;font-stretch:112%;font-size:clamp(1.26rem,1.36vw,1.38rem);line-height:1.14;letter-spacing:-.015em}
 .comic .nav{display:flex;gap:8px;padding:10px var(--pad) 0}
 .comic .pill:hover{background:#f5c842;color:#0a0705;border-color:#f5c842}
 .comic .pill:disabled{opacity:.35;cursor:default;background:none;color:inherit;border-color:currentColor}
@@ -321,7 +321,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
   <div class="top">
     <video id="book" muted loop playsinline preload="metadata" poster="img/reader-demo.jpg" src="img/reader-demo.mp4" aria-label="Screen recording of the reading companion: defining words, highlighting, adding notes, drawing a paragraph, chatting about the book and opening character cards"></video>
     <div class="txt">
-      <h2 style="font-size:clamp(1.7rem,3.3vw,3.4rem)">AI reading companion</h2>
+      <h2 style="font-size:clamp(1.53rem,2.05vw,2.11rem)">AI reading companion</h2>
       <p class="lead">A book you can talk to. Ask it about a character, get a word explained in context, or select a paragraph and watch it become a picture. Character cards update as the story reveals more.</p>
       <p class="small">My final-year thesis, 2025, built with Roshan E Gohar and Zoraiz Zia.</p>
       <span class="gos"><a class="go" href="reading-companion.html">How it works</a><a class="go" href="https://www.youtube.com/watch?v=iYX7M1UkXxg">Watch the full demo</a></span>
@@ -356,7 +356,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 </style>
 <section class="wrap other" id="other">
   <div class="txt">
-    <h2 style="font-size:clamp(1.6rem,2.9vw,2.9rem)">Other work</h2>
+    <h2 style="font-size:clamp(1.44rem,1.80vw,1.80rem)">Other work</h2>
     <div class="brand" style="align-items:center;gap:12px;flex-direction:row"><img src="img/logo-washnet.png" width="44" height="51" alt="WASHNet logo" style="border:0;width:44px"><h3>WASHNet, Khyber Pakhtunkhwa</h3></div>
     <p>The provincial government’s portal for water, sanitation and hygiene. I built its public map of who is working where: 9,314 interventions across all 35 districts, with search, filters and a data download. I also design its newsletter.</p>
     <span class="gos"><a class="go" href="washnet.html">More about it</a><a class="go" href="https://washnet.pndkp.gov.pk/">Visit WASHNet</a></span>
@@ -369,7 +369,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 
 <style>
 .about{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px clamp(28px,5vw,90px);align-items:start}
-.about img{width:100%;max-width:520px;height:auto;display:block}
+.about img{width:100%;max-width:380px;height:auto;display:block}
 .about .txt{display:grid;gap:22px}
 .jobs{margin:8px 0 0;padding:0;list-style:none}
 .jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 0;border-top:1px solid var(--line)}
@@ -404,21 +404,21 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 </main>
 
 <style>
-.end{background:#4b1fb8;color:#fff;padding:clamp(56px,8vw,120px) var(--pad) 32px}
+.end{background:#4b1fb8;color:#fff;padding:clamp(46px,5vw,78px) var(--pad) 26px}
 .end a:hover{color:#ffb021}.end :focus-visible{outline-color:#ffb021}
 .end p{margin:0 0 18px;max-width:56ch;font-size:clamp(17px,1.35vw,20px)}
-.end .mail{display:inline-block;font-weight:820;font-stretch:122%;font-size:clamp(1.35rem,5.4vw,6rem);line-height:1.05;letter-spacing:-.035em;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.end .mail{display:inline-block;font-weight:820;font-stretch:122%;font-size:clamp(1.22rem,3.35vw,3.72rem);line-height:1.05;letter-spacing:-.035em;text-decoration-thickness:.05em;text-underline-offset:.14em}
 .end ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:clamp(36px,5vw,72px) 0 0;padding:0}
 .end h2{margin-bottom:18px}
-.ask{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 clamp(34px,4.6vw,64px)}
-.ask a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;background:#fff;color:#0c0d10;font-weight:650;text-decoration:none}.ask a:hover{background:#ffb021;color:#0c0d10}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 clamp(34px,4.6vw,64px)}
+.topics a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;background:#fff;color:#0c0d10;font-weight:650;text-decoration:none}.topics a:hover{background:#ffb021;color:#0c0d10}
 .copy{display:flex;align-items:center;min-height:44px;margin-top:16px;padding:0;border:0;background:none;color:inherit;font:600 16px/1.2 "Mona Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}.copy:hover{color:#ffb021}
 .end li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 </style>
 <footer class="end" id="contact">
   <h2>Write to me</h2>
   <p>I’m open to Master’s programmes, research and AI roles. Pick what it’s about and your email app opens with the subject filled in.</p>
-  <div class="ask">
+  <div class="topics">
     <a href="mailto:ijazzia99@gmail.com?subject=Research%20or%20a%20Master%E2%80%99s&amp;body=Hi%20Ijaz%2C%0A%0A">Research or a Master’s</a>
     <a href="mailto:ijazzia99@gmail.com?subject=A%20job%20or%20a%20project&amp;body=Hi%20Ijaz%2C%0A%0A">A job or a project</a>
     <a href="mailto:ijazzia99@gmail.com?subject=A%20question%20about%20your%20paper&amp;body=Hi%20Ijaz%2C%0A%0A">My paper</a>
@@ -446,11 +446,11 @@ const stops=PROJECTS.filter(p=>p.timeline).map(p=>({name:p.name,logo:p.logo,star
 const FORM=2.3,STAY=8,LEAVE=.75;
 
 stops.forEach((s,i)=>{
-  const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),d=document.createElement('span'),t=document.createElement('span');
+  const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),d=document.createElement('span');
   b.type='button';
   if(s.logo){const g=new Image;g.src=s.logo;g.alt='';n.append(g)}
-  n.append(s.name);d.textContent=s.date;t.textContent=s.note;t.className='note';
-  b.append(n,d,t);b.addEventListener('click',()=>{paused=true;say();go(i)});li.append(b);line.append(li);s.b=b;
+  n.append(s.name);d.textContent=s.date;
+  b.append(n,d);b.addEventListener('click',()=>{paused=true;say();go(i)});li.append(b);line.append(li);s.b=b;
 });
 
 let i=Math.max(0,stops.findIndex(s=>s.start)),next=-1,t=0,out=0,form=0,paused=still;
@@ -458,7 +458,7 @@ const say=()=>{hold.textContent=paused?'Play':'Pause'};
 hold.hidden=still;hold.addEventListener('click',()=>{paused=!paused;say();if(!paused)t=Math.min(t,FORM)});say();
 function mark(){
   stops.forEach((s,k)=>{s.b.setAttribute('aria-current',k===i);s.b.style.setProperty('--p',0)});
-  see.href=stops[i].page||stops[i].link;see.setAttribute('aria-label','See this project: '+stops[i].name);
+  $('now').textContent=stops[i].note;see.href=stops[i].page||stops[i].link;see.setAttribute('aria-label','See this project: '+stops[i].name);
   const b=stops[i].b,l=b.offsetLeft-parseFloat(getComputedStyle(line).paddingLeft);
   if(line.scrollWidth>line.clientWidth+4)line.scrollTo({left:l,behavior:still?'auto':'smooth'});
 }
@@ -485,7 +485,7 @@ const art=document.createElement('canvas'),ac=art.getContext('2d');let dirty=fal
 function draw(){
   const s=stops[i];if(!s.el||!s.w)return;
   const k=Math.max(art.width/s.w,art.height/s.h),w=s.w*k,h=s.h*k;
-  ac.drawImage(s.el,(art.width-w)*(s.focus??.5),(art.height-h)/2,w,h);dirty=true;
+  ac.drawImage(s.el,(art.width-w)*(s.focus??.5),(art.height-h)*(s.focusY??.5),w,h);dirty=true;
 }
 
 /* Attention: a small grid of numbers. Looking raises it, time lowers it. */

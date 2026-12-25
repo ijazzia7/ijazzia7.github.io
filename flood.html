@@ -13,14 +13,14 @@ body{--ink:#10240c;--soft:#50614b;--line:#cfd9c9;--hot:#d42a00}
 .hero{position:relative;padding:0 var(--pad) clamp(28px,4vw,56px)}
 .hero img{width:100%;height:auto}
 .say{display:grid;gap:20px}.say h1{max-width:12ch}
-@media(min-width:900px){.hero img{width:82%;margin-left:18%}.say{margin-top:-25%;max-width:52%}.say h1{font-size:clamp(2.6rem,5.1vw,5.8rem)}.say .lead{max-width:30ch}}
+@media(min-width:861px){.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:0 clamp(20px,3vw,44px);align-items:center;padding-bottom:26px}.hero img{order:1}.say h1{font-size:clamp(2.08rem,3.16vw,3.60rem)}.say .lead{max-width:30ch}}
 .att{background:#fff200;--paper:#fff200;--soft:#4b4a10}
-.bars{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:clamp(2px,.4vw,6px);height:clamp(200px,26vw,360px);align-items:end;margin:clamp(26px,3.4vw,50px) 0 12px;border-bottom:2px solid var(--ink)}
+.bars{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:clamp(2px,.4vw,6px);height:clamp(180px,17vw,240px);align-items:end;margin:clamp(26px,3.4vw,50px) 0 12px;border-bottom:2px solid var(--ink)}
 .bars button{height:100%;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:flex-end}
 .bars i{display:block;width:100%;background:#36a300;transition:height .45s cubic-bezier(.2,.8,.2,1),background .45s}.bars button:hover i{outline:2px solid var(--ink)}
 .flow h2{margin-bottom:clamp(24px,3vw,46px)}.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px)}.pipe div{display:grid;gap:6px;align-content:start}
-.pipe b{font-weight:850;font-stretch:125%;font-size:clamp(4rem,9vw,9rem);line-height:.9;letter-spacing:-.05em;color:#ff7a00}.pipe div:nth-child(1) b{color:#36a300}.pipe div:nth-child(2) b{color:#8fce00}.pipe div:nth-child(4) b{color:#f01414}
-.fig{background:#f3f6f0}.fig img{width:100%;max-width:560px;height:auto;mix-blend-mode:multiply}
+.pipe b{font-weight:850;font-stretch:125%;font-size:clamp(3.20rem,5.58vw,5.58rem);line-height:.9;letter-spacing:-.05em;color:#ff7a00}.pipe div:nth-child(1) b{color:#36a300}.pipe div:nth-child(2) b{color:#8fce00}.pipe div:nth-child(4) b{color:#f01414}
+.fig{background:#f3f6f0}.fig img{width:100%;max-width:420px;height:auto;justify-self:center;mix-blend-mode:multiply}
 @media(max-width:860px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
