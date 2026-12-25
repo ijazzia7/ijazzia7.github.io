@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comiker, Ijaz Ul Haq</title>
+<meta name="description" content="Comiker turns one photo and one sentence into an illustrated comic starring you.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath fill=%22%234b1fb8%22 d=%22M0 0h8v8H0z%22/%3E%3Cpath fill=%22%23ec2a79%22 d=%22M2 2h4v4H2z%22/%3E%3Cpath fill=%22%23ffb021%22 d=%22M3 3h2v2H3z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<style>
+
+body{--paper:#0a0705;--ink:#f5f0e8;--soft:#bdb4a6;--line:#3a3027;--hot:#f5c842}
+.btn{background:#f5c842;border-color:#f5c842;color:#0a0705}.btn:hover{background:#fff;border-color:#fff;color:#0a0705}
+.hero{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,.95fr) minmax(0,1.35fr);gap:clamp(18px,2.6vw,44px);padding:clamp(4px,1vw,16px) var(--pad) clamp(44px,6vw,90px);align-items:end}
+.hero figure{margin:0}.hero figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.ph img{width:100%;height:auto;border:6px solid #f5f0e8}.cv img{width:100%;height:auto;box-shadow:12px 12px 0 #f5c842}
+.hero h1{font-size:clamp(2.2rem,5vw,5.4rem)}.lg{border-radius:20px}.hero .txt{padding-left:clamp(0px,1.4vw,20px)}
+.faces{background:#f5c842;color:#0a0705;--hot:#0a0705}
+.faces ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.9vw,14px);margin:clamp(26px,3.4vw,50px) 0 0;padding:0;list-style:none}
+.faces li img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid #0a0705}
+.phone{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px clamp(28px,6vw,110px);padding:clamp(48px,7vw,108px) var(--pad);align-items:center}
+.phone video{justify-self:center;width:min(100%,360px);aspect-ratio:480/1004;border:6px solid #f5f0e8;border-radius:38px;box-shadow:12px 12px 0 #f5c842}
+blockquote{margin:0;font-weight:760;font-stretch:112%;font-size:clamp(1.3rem,2.3vw,2.3rem);line-height:1.2;color:#f5c842;max-width:26ch}
+.pages{padding-top:0;padding-inline:0}.pages h2{padding:0 var(--pad)}
+.strip{display:flex;gap:clamp(12px,1.6vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:clamp(22px,3vw,44px) var(--pad) 18px;scrollbar-color:#f5c842 #2a221a}
+.strip img{flex:0 0 min(84vw,560px);width:min(84vw,560px);height:auto;scroll-snap-align:start}
+.was{border-top:1px solid var(--line)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.hero .txt{grid-column:1/-1;grid-row:1;padding:0}.phone{grid-template-columns:minmax(0,1fr)}.phone video{width:min(76%,300px)}.faces ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="index.html">Ijaz Ul Haq</a>
+  <nav aria-label="Main"><a href="index.html#research">Research</a><a href="index.html#products">Products</a><a href="hobbies.html">Hobbies</a><a href="cv.html">CV</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <figure class="ph"><img src="img/comic-photo.jpg" width="700" height="875" alt="Ijaz in a green hat, standing in a mountain valley"><figcaption>One photo</figcaption></figure>
+  <figure class="cv"><img src="img/comic-1.webp" width="900" height="1200" alt="Comic cover, The Bear Who Waited, with the same man as the hero"><figcaption>One cover, made by the app</figcaption></figure>
+  <div class="txt">
+    <img src="img/logo-comiker.png" width="76" height="76" alt="Comiker logo" class="lg">
+    <h1>Comiker puts you in the comic.</h1>
+    <p class="lead">Add a photo, type an idea, pick a style. Comiker writes the story, draws the pages with you in them and reads it aloud.</p>
+    <div class="row"><a class="btn" href="https://comiker.com/">Visit comiker.com</a></div>
+    <p class="small">Founded April 2026. Coming to the App Store and Google Play.</p>
+  </div>
+</section>
+
+<section class="wrap faces">
+  <div class="head"><h2>The hard part is the face.</h2><p class="lead">Image models forget. Ask for the same man twice and you get two men. Here he is in six different panels: same hat, same beard, new light, new angle, new mood.</p></div>
+  <ul>
+    <li><img src="img/face-1.jpg" alt="Frowning over a map" loading="lazy"></li><li><img src="img/face-2.jpg" alt="Looking over his shoulder" loading="lazy"></li><li><img src="img/face-3.jpg" alt="Alarmed, reaching out" loading="lazy"></li><li><img src="img/face-4.jpg" alt="Smiling with a bear cub in his arm" loading="lazy"></li><li><img src="img/face-5.jpg" alt="Calm, writing at sunset" loading="lazy"></li><li><img src="img/face-6.jpg" alt="On the cover, looking up" loading="lazy"></li>
+  </ul>
+</section>
+
+<section class="phone">
+  <video data-loop muted loop playsinline preload="metadata" poster="img/comiker-demo.jpg" src="img/comiker-demo.mp4" aria-label="Screen recording of Comiker: typing an idea, choosing a mood, style and length, then reading the finished comic"></video>
+  <div class="txt">
+    <h2>A sentence, then a story</h2>
+    <blockquote>“An adventurous hiker encounters a bear while summiting a mountain. Bear seeks help”</blockquote>
+    <p class="lead">That’s all I typed for the comic on this page. Comiker chose the scenes, wrote the captions, laid out eight panels on three pages and drew the cover.</p>
+  </div>
+</section>
+
+<section class="wrap pages">
+  <h2>The Bear Who Waited</h2>
+  <div class="strip" tabindex="0" aria-label="The three pages of the comic">
+    <img src="img/comic-2.webp" width="900" height="1200" loading="lazy" alt="Page one. A lone hiker studies his map, a bear returns his compass, and he follows it to a broken bridge">
+    <img src="img/comic-3.webp" width="900" height="1200" loading="lazy" alt="Page two. The bear’s cub is stranded across a gap, the hiker reaches for it, and the bear braces a fallen tree in a storm">
+    <img src="img/comic-4.webp" width="900" height="1200" loading="lazy" alt="Page three. The hiker carries the cub across, then marks the bear’s path on his map at sunset">
+  </div>
+</section>
+
+<section class="wrap two top0 was">
+  <h2>It started as something worse.</h2>
+  <div class="txt"><p class="lead">The first version was a small Flask app called Comicly.ai. It wrote stories and turned pages nicely, but the hero had a new face in every panel. I listed that as its biggest limitation.</p><p>Comiker is my answer. I rebuilt it from the ground up: a mobile and web app, the generation pipeline, storage, accounts, credits and subscriptions, and the servers it all runs on.</p></div>
+</section>
+
+</main>
+<a class="next" href="reading-companion.html"><span><i>Next project</i><b>AI reading companion</b><i>A book you can talk to</i></span><img src="img/hero-reader.jpg" loading="lazy" alt=""></a>
+<footer class="end"><a href="index.html">All projects</a><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a><a href="https://github.com/ijazzia7">GitHub</a><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></footer>
+<script src="page.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ijaz Ul Haq</title>
+<meta name="description" content="Ijaz Ul Haq, AI researcher and developer in Islamabad. Computer vision, generative models, a paper on judging synthetic chest X-rays, and two AI products.">
+<meta property="og:title" content="Ijaz Ul Haq">
+<meta property="og:description" content="I teach machines to see. Then I teach them to draw.">
+<meta property="og:image" content="https://ijazzia7.github.io/img/share.jpg">
+<meta property="og:url" content="https://ijazzia7.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath fill=%22%234b1fb8%22 d=%22M0 0h8v8H0z%22/%3E%3Cpath fill=%22%23ec2a79%22 d=%22M2 2h4v4H2z%22/%3E%3Cpath fill=%22%23ffb021%22 d=%22M3 3h2v2H3z%22/%3E%3C/svg%3E">
+<style>
+/* White paper, black ink. Colour belongs to the work, and to the edge where noise turns into a picture. */
+@font-face{font-family:"Mona Sans";src:url(mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{color-scheme:light;--paper:#fff;--ink:#0c0d10;--soft:#565b64;--line:#d5d8dd;--violet:#4b1fb8;--pad:clamp(18px,3.4vw,52px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--violet)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:4px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding:14px var(--pad)}
+.top strong{font-weight:700;font-stretch:112%;font-size:18px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
+@media(max-width:600px){.top .wide{display:none}.top nav{gap:0 12px;width:100%;justify-content:space-between}.top a{font-size:15px}}
+</style>
+<header class="top">
+  <strong>Ijaz Ul Haq</strong>
+  <nav aria-label="Main">
+    <a href="#research">Research</a><a href="#products">Products</a><a class="wide" href="#about">About</a><a href="hobbies.html">Hobbies</a><a href="cv.html">CV</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<style>
+.field{position:relative;width:100%;aspect-ratio:1440/470;overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.line{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 14px;margin:6px 0 0;padding:0 var(--pad);list-style:none}
+.line button{position:relative;display:block;width:100%;min-height:44px;padding:13px 0 6px;border:0;background:none;color:var(--soft);font:400 14px/1.35 "Mona Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
+.line button::before,.line button::after{content:"";position:absolute;top:0;left:0;height:4px;width:100%;background:var(--line)}
+.line button::after{width:calc(var(--p,0)*100%);background:linear-gradient(90deg,#4b1fb8,#ec2a79 55%,#ffb021)}
+.line b{display:flex;align-items:center;gap:7px;font-weight:700;font-stretch:110%;font-size:17px;line-height:1.2;color:var(--ink);margin-bottom:2px}
+.line b img{width:20px;height:20px;border-radius:5px}
+.line .note{display:block}
+.line [aria-current=true]{color:var(--ink)}
+.line button:hover b{color:var(--violet)}
+.ctl{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:4px var(--pad) 0}
+.ctl a,.ctl button{min-height:44px;display:inline-flex;align-items:center;font:600 15px/1.2 "Mona Sans",system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.ctl button:hover{color:var(--violet)}
+@media(max-width:900px){
+  .line{grid-auto-columns:172px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none}
+  .line::-webkit-scrollbar{display:none}.line li{scroll-snap-align:start}
+}
+@media(max-width:700px){.field{aspect-ratio:390/300}}
+
+.say{padding:clamp(14px,1.8vw,28px) var(--pad) clamp(40px,6vw,88px)}
+h1{margin:0;font-weight:820;font-stretch:125%;font-size:clamp(2.05rem,6.7vw,7.6rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+h1 span{display:block}
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px clamp(28px,6vw,110px);margin-top:clamp(18px,2.4vw,36px);align-items:start}
+.intro p{margin:0;max-width:62ch;font-size:clamp(17px,1.35vw,20px)}
+.links{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.links .main{background:var(--ink);color:var(--paper);padding:0 20px;text-decoration:none}
+.links .main:hover{background:var(--violet);color:#fff}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section aria-label="Timeline of my projects">
+  <div class="field" id="field"><canvas id="gl" role="img" aria-label="Noise that forms into a picture from each project on the timeline"></canvas></div>
+  <ol class="line" id="line"></ol>
+  <div class="ctl"><a id="see" href="#research">See this project</a><button id="hold" type="button">Pause</button></div>
+</section>
+
+<section class="say">
+  <h1><span>I teach machines to see.</span><span>Then I teach them to draw.</span></h1>
+  <div class="intro">
+    <p>I’m an AI researcher and builder in Islamabad, Pakistan, working on generative vision. I built Comiker, which makes comics, and Drawlore, which makes narrated doodle videos. My paper proposes AAF, a metric that compares where a classifier finds disease in two sets of chest X-rays. I’m open to Master’s programmes, research and AI roles.</p>
+    <ul class="links">
+      <li><a class="main" href="https://doi.org/10.5281/zenodo.24461167">Read the paper</a></li>
+      <li><a href="cv.html">My CV</a></li>
+      <li><a href="https://github.com/ijazzia7">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></li>
+      <li><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.wrap{padding:clamp(56px,8vw,120px) var(--pad);scroll-margin-top:0}
+h2{margin:0;font-weight:800;font-stretch:122%;font-size:clamp(1.8rem,4.1vw,4.3rem);line-height:1.02;letter-spacing:-.028em;text-wrap:balance;max-width:19ch}
+.logo{width:clamp(52px,5.4vw,84px);height:clamp(52px,5.4vw,84px);border-radius:22%;display:block;flex:none}
+.brand{display:flex;gap:clamp(14px,1.8vw,28px);align-items:flex-start}
+@media(max-width:520px){.brand{flex-direction:column}}
+h3{margin:0;font-weight:760;font-stretch:114%;font-size:clamp(1.3rem,2vw,1.9rem);line-height:1.12;letter-spacing:-.012em;text-wrap:balance}
+.lead{font-size:clamp(17px,1.35vw,20px);max-width:60ch;margin:0}
+.gos{display:flex;flex-wrap:wrap;gap:0 26px}.small{font-size:15px;color:var(--soft);max-width:62ch;margin:0}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.pill{min-height:44px;padding:8px 16px;border:1.5px solid currentColor;background:none;color:inherit;font:600 15px/1.2 "Mona Sans",system-ui,sans-serif;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.paper{border-top:1.5px solid var(--ink)}
+.paper .head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,90px);align-items:end}
+.paper .head div{display:grid;gap:14px}
+.test{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px clamp(28px,5vw,90px);margin-top:clamp(40px,5vw,72px);align-items:start}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.bar{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 16px;align-items:center;margin-bottom:14px}
+.bar b{font-weight:650;font-size:16px}
+.track{position:relative;height:54px}
+.fill{position:absolute;inset:0 auto 0 0;background:#c9cdd4;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.bar.aaf .fill{background:linear-gradient(90deg,#4b1fb8,#ec2a79 55%,#ffb021)}
+.val{position:absolute;top:50%;translate:12px -50%;font-weight:800;font-stretch:118%;font-size:24px;letter-spacing:-.02em;transition:left .55s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.maps figure{margin:0}.maps img{width:100%;height:auto;display:block}
+.maps figcaption{font-size:14px;line-height:1.35;margin-top:8px}
+@media(max-width:900px){.paper .head,.test{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr)}.track{height:44px}}
+</style>
+<section class="wrap paper" id="research">
+  <div class="head">
+    <h2>On chest X-rays, the usual metric barely notices when the disease changes.</h2>
+    <div>
+      <p class="lead">Generated X-rays are mostly judged with FID, which averages away where things are in the image. Anatomical Attention Fidelity (AAF) keeps the position, and it separates the same groups of patients far more clearly.</p>
+      <p class="small">Preprint, version 2, November 2026. Ijaz Ul Haq, Syed Muhammad Hashir and Zoraiz Zia.</p>
+      <span class="gos"><a class="go" href="aaf.html">See how it works</a><a class="go" href="https://doi.org/10.5281/zenodo.24461167">Read the paper</a></span>
+    </div>
+  </div>
+
+  <div class="test">
+    <div>
+      <h3>How far does each score move when the disease changes?</h3>
+      <div class="pairs" id="pairs" role="group" aria-label="Choose which two conditions to compare"></div>
+      <div id="bars" aria-live="polite"></div>
+      <p class="small">1× means the metric can’t tell a different disease from different patients with the same one. Real X-rays from VinDr-CXR, labelled by radiologists (Table 6).</p>
+    </div>
+    <div>
+      <div class="maps">
+        <figure><img src="img/map-a.jpg" alt="Heatmap for the first group of enlarged-heart patients" width="400" height="400"><figcaption>Enlarged heart, group 1</figcaption></figure>
+        <figure><img src="img/map-b.jpg" alt="Heatmap for the second group of enlarged-heart patients, almost identical to the first" width="400" height="400"><figcaption>Enlarged heart, group 2</figcaption></figure>
+        <figure><img src="img/map-c.jpg" alt="Heatmap for patients with fluid around the lungs, with a different pattern" width="400" height="400"><figcaption>Fluid around the lungs</figcaption></figure>
+      </div>
+      <p>AAF compares maps like these: where a frozen classifier finds evidence, averaged over 500 X-rays. The first two are different people with the same disease, and their maps are almost identical. The third is a different disease, and the pattern shifts.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.train{background:#000;color:#fff;--soft:#b3b8c0}
+.train .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px)}
+.xr{aspect-ratio:1;background:url(img/training.jpg) 0 0/800% 300%}
+.train .foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px clamp(28px,5vw,90px);margin-top:26px;align-items:start}
+.train output{display:block;font-weight:820;font-stretch:122%;font-size:clamp(1.8rem,4.1vw,4rem);line-height:1;letter-spacing:-.03em}
+.train label{display:block;font-weight:600;margin:16px 0 0}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,#4b1fb8,#ec2a79 55%,#ffb021)}
+input[type=range]::-moz-range-track{height:8px;background:linear-gradient(90deg,#4b1fb8,#ec2a79 55%,#ffb021)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;background:#fff;border:0;border-radius:50%}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;border:0;border-radius:50%}
+.train :focus-visible{outline-color:#ffb021}
+.train .txt{display:grid;gap:14px}
+.train .txt p{margin:0;max-width:62ch}
+@media(max-width:800px){.train .foot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap train" aria-label="Generated X-rays during training">
+  <div class="grid" id="xrs" role="img" aria-label="Three generated chest X-rays at the chosen training step"><div class="xr"></div><div class="xr"></div><div class="xr"></div></div>
+  <div class="foot">
+    <div>
+      <output id="stepOut" for="step">Step 30,000</output>
+      <label for="step">Drag to train the generator</label>
+      <input type="range" id="step" min="0" max="7" step="1" value="7">
+    </div>
+    <div class="txt">
+      <h3 id="stepHead"></h3>
+      <p id="stepText"></p>
+      <p class="small">Nobody in these images exists. In version 1, AAF also seemed to predict which images would make good training data. That didn’t hold up in two further runs, so version 2 reports it as a negative result.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.flood{padding-bottom:clamp(28px,4vw,60px)}
+.flood .map{width:100%;height:auto;display:block;margin-bottom:clamp(8px,2vw,28px)}
+.flood .low{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(28px,5vw,90px);align-items:start}
+.flood .txt{display:grid;gap:18px}
+.flood figure{margin:0}.flood figure img{width:100%;max-width:440px;height:auto;display:block}
+.flood figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+@media(min-width:901px){.flood .map{width:76%;margin-bottom:-11%;margin-left:24%}.flood h2{max-width:11ch}.flood .lead{max-width:50ch}.flood{position:relative}.flood .low{position:relative}.flood .low .txt{padding-top:2%}.flood figure{padding-top:15%}}
+@media(max-width:900px){.flood .low{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap flood" id="flood">
+  <img class="map" src="img/flood-map.jpg" width="1500" height="955" loading="lazy" alt="Flood map of a branching river, with colours from green to red along its course">
+  <div class="low">
+    <div class="txt">
+      <h2>Thirty layers of data, one flood map.</h2>
+      <p class="lead">As a research assistant at the University of Peshawar’s Centre for Disaster Preparedness and Management, I worked on a model that predicts how far a flood spreads. It reads 30 hydrological and geospatial layers, learns how much weight each one deserves, and fuses them into a single map.</p>
+      <p class="small">August to November 2025.</p>
+      <a class="go" href="flood.html" style="justify-self:start">More about the model</a>
+    </div>
+    <figure><img src="img/flood-model.png" width="912" height="1057" loading="lazy" alt="Model diagram: average pooling and channel attention weigh 30 input layers, then three convolutions turn them into a 3-channel image"><figcaption>The model: channel attention, then attention fusion</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.more h2{margin-bottom:clamp(26px,3.4vw,48px)}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:clamp(30px,3.6vw,52px)}
+.list li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px clamp(24px,4vw,64px);align-items:center}
+.tile{position:relative;aspect-ratio:16/8;overflow:hidden;background:#0c0d10}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .5s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,10,.9),rgba(6,6,10,.5) 45%,rgba(6,6,10,.12))}
+.tile h3{position:absolute;z-index:1;left:clamp(16px,2vw,28px);right:16px;bottom:clamp(14px,1.8vw,24px);color:#fff;font-size:clamp(1.5rem,2.9vw,2.9rem);font-weight:800;font-stretch:122%;line-height:1.02;letter-spacing:-.025em}
+.tile.own::after{content:none}.tile.own img{filter:none!important}.tile.dark{background:#fff;outline:1.5px solid var(--ink);outline-offset:-1.5px}.tile.dark h3{color:var(--ink)}
+.tile .wipe{clip-path:inset(0 0 0 50%);transition:clip-path .8s cubic-bezier(.2,.8,.2,1)}.list li:hover .wipe,.list li:focus-within .wipe{clip-path:inset(0 0 0 0)}
+@media(hover:hover){.tile img{filter:grayscale(1)}.list li:hover .tile img,.list li:focus-within .tile img{filter:none}}
+.list p{margin:0;max-width:56ch}.list .go{margin-top:6px}
+@media(max-width:760px){.list li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap more" id="more" style="padding-top:clamp(28px,4vw,60px)">
+  <h2>More research and models</h2>
+  <ul class="list" id="moreList"></ul>
+</section>
+
+<style>
+.ahead{background:#4b1fb8;color:#fff}
+.ahead ol{margin:clamp(26px,3.4vw,50px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:30px clamp(24px,4vw,64px)}
+.ahead li{display:grid;gap:8px;align-content:start;border-top:3px solid #ffb021;padding-top:14px}
+.ahead p{margin:0}
+</style>
+<section class="wrap ahead" id="next">
+  <h2>What I want to research next</h2>
+  <ol id="ahead"></ol>
+</section>
+
+<style>
+.draw{background:#fdfdfb;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:28px clamp(28px,5vw,90px);align-items:center;color:#1d2333}
+.draw .txt{display:grid;gap:20px;justify-items:start}
+.draw h2 mark{background:none;color:inherit}
+.draw video{width:100%;max-width:600px;aspect-ratio:4/5;display:block;justify-self:center;background:#fdfdfb}
+.draw .row{display:flex;flex-wrap:wrap;gap:8px}
+.draw .pill[aria-pressed=true]{background:#1d2333;border-color:#1d2333;color:#fff}
+.draw .sound{background:#f3a41c;border-color:#f3a41c;color:#1d2333}
+.draw .stage{display:grid;gap:14px;justify-items:center}
+@media(max-width:860px){.draw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap draw" id="products">
+  <div class="txt">
+    <img class="logo" src="img/logo-drawlore.png" width="192" height="192" alt="Drawlore logo">
+    <h2>Drawlore turns one line into a video that draws itself.</h2>
+    <p class="lead">Type a lesson or a story. Drawlore plans the scenes, draws every object stroke by stroke, narrates it in 12 languages and adds captions in time with the voice. It’s made for teachers and awareness campaigns.</p>
+    <p class="lead">I founded it and built all of it: the scene planner, the drawing pipeline, voices, rendering, accounts, billing and deployment.</p>
+    <span class="gos"><a class="go" href="drawlore.html">How it works</a><a class="go" href="https://drawlore.com/">Visit drawlore.com</a></span>
+  </div>
+  <div class="stage">
+    <video id="film" muted loop playsinline preload="metadata" poster="img/drawlore-languages.jpg" src="img/drawlore-languages.mp4" aria-label="Doodle video made with Drawlore, narrated in Urdu, Arabic, Spanish and German"></video>
+    <div class="row">
+      <button class="pill" type="button" data-film="languages" aria-pressed="true">Four languages</button>
+      <button class="pill" type="button" data-film="umbrellas" aria-pressed="false">Umbrellas Without Rain</button>
+      <button class="pill sound" type="button" id="sound">Play with sound</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.comic{background:#0a0705;color:#f5f0e8;--soft:#bdb4a6;padding-inline:0;overflow:hidden}
+.comic .head{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px clamp(28px,5vw,90px);align-items:end}
+.comic a:hover{color:#f5c842}.comic :focus-visible{outline-color:#f5c842}
+.strip{display:flex;gap:clamp(14px,1.8vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:clamp(28px,4vw,52px) var(--pad) 18px;margin:0;list-style:none;scrollbar-color:#f5c842 #2a221a}
+.strip li{flex:0 0 min(78vw,420px);scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.strip p{margin:12px 0 0;max-width:38ch}
+.strip .ask{display:flex;flex-direction:column;justify-content:center;background:#f5c842;color:#0a0705;aspect-ratio:3/4;padding:clamp(20px,2.4vw,34px);font-weight:760;font-stretch:112%;font-size:clamp(1.4rem,2.2vw,2.05rem);line-height:1.14;letter-spacing:-.015em}
+.comic .nav{display:flex;gap:8px;padding:10px var(--pad) 0}
+.comic .pill:hover{background:#f5c842;color:#0a0705;border-color:#f5c842}
+.comic .pill:disabled{opacity:.35;cursor:default;background:none;color:inherit;border-color:currentColor}
+@media(max-width:800px){.comic .head{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap comic" id="comiker">
+  <div class="head">
+    <div class="brand"><img class="logo" src="img/logo-comiker.png" width="192" height="192" alt="Comiker logo"><h2>Comiker puts you in the comic.</h2></div>
+    <div>
+      <p class="lead">Give it one photo and one sentence. Comiker writes the story, keeps the same face in every panel and reads it aloud. I founded it and built the app, the generation pipeline and the servers.</p>
+      <span class="gos"><a class="go" href="comiker.html">The story behind it</a><a class="go" href="https://comiker.com/">Visit comiker.com</a></span>
+      <p class="small">Coming to the App Store and Google Play.</p>
+    </div>
+  </div>
+  <ul class="strip" id="strip" tabindex="0" aria-label="A comic made with Comiker, from photo to last page">
+    <li><img src="img/comic-photo.jpg" alt="Photo of a man in a green hat standing in a mountain valley" loading="lazy"><p>One photo</p></li>
+    <li><div class="ask">“An adventurous hiker encounters a bear while summiting a mountain. Bear seeks help”</div><p>One idea, typed into the app</p></li>
+    <li><img src="img/comic-1.webp" alt="Comic cover, The Bear Who Waited, with the same man as the hero" loading="lazy"><p>The cover</p></li>
+    <li><img src="img/comic-2.webp" alt="Page one: the hiker studies his map and a bear returns his compass" loading="lazy"><p>Page 1</p></li>
+    <li><img src="img/comic-3.webp" alt="Page two: a cub is stranded across a gap and the bear braces a fallen tree" loading="lazy"><p>Page 2</p></li>
+    <li><img src="img/comic-4.webp" alt="Page three: the hiker carries the cub across and heads home at sunset" loading="lazy"><p>Page 3</p></li>
+    <li><img src="img/comic-receipt.webp" alt="Comic cover, The Receipt That Outlived Him" loading="lazy"><p>Another cover, for a comedy</p></li>
+    <li><img src="img/comic-bathroom.webp" alt="Comic cover, Beyond the Bathroom Door, starring a toothbrush" loading="lazy"><p>And one starring a toothbrush</p></li>
+  </ul>
+  <div class="nav"><button class="pill" type="button" id="prev">Previous</button><button class="pill" type="button" id="next">Next</button></div>
+</section>
+
+<style>
+.reader{background:#1b1c1f;color:#f4f2ee;--soft:#b9b6af}
+.reader .top{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:28px clamp(28px,4.4vw,76px);align-items:center;padding:0}
+.reader video{width:100%;aspect-ratio:822/462;display:block;background:#111}
+.reader .txt{display:grid;gap:14px;justify-items:start}
+.reader a:hover{color:#ffb98a}.reader :focus-visible{outline-color:#ffb98a}
+.art{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin:0 0 0;align-items:start}
+.art img{width:100%;height:auto;display:block;border:clamp(4px,.6vw,9px) solid #fff}
+.art img:nth-child(1){grid-column:1/5;grid-row:1;margin-top:-5%;z-index:1}
+.art img:nth-child(2){grid-column:4/8;grid-row:1;margin-top:9%;z-index:4;translate:9% 0}
+.art img:nth-child(3){grid-column:7/11;grid-row:1;margin-top:-2%;z-index:3}
+.art img:nth-child(4){grid-column:10/13;grid-row:1;margin-top:13%;z-index:5}
+.reader .cap2{margin:clamp(18px,2vw,28px) 0 0}
+@media(max-width:860px){.reader .top{grid-template-columns:minmax(0,1fr)}.art{margin-top:28px}.art img:nth-child(1){grid-column:1/8;margin:0}.art img:nth-child(2){grid-column:6/13;margin-top:30%;translate:none}.art img:nth-child(3){grid-column:1/8;grid-row:2;margin-top:-10%}.art img:nth-child(4){grid-column:7/13;grid-row:2;margin-top:12%}}
+</style>
+<section class="wrap reader" id="reader">
+  <div class="top">
+    <video id="book" muted loop playsinline preload="metadata" poster="img/reader-demo.jpg" src="img/reader-demo.mp4" aria-label="Screen recording of the reading companion: defining words, highlighting, adding notes, drawing a paragraph, chatting about the book and opening character cards"></video>
+    <div class="txt">
+      <h2 style="font-size:clamp(1.7rem,3.3vw,3.4rem)">AI reading companion</h2>
+      <p class="lead">A book you can talk to. Ask it about a character, get a word explained in context, or select a paragraph and watch it become a picture. Character cards update as the story reveals more.</p>
+      <p class="small">My final-year thesis, 2025, built with Roshan E Gohar and Zoraiz Zia.</p>
+      <span class="gos"><a class="go" href="reading-companion.html">How it works</a><a class="go" href="https://www.youtube.com/watch?v=iYX7M1UkXxg">Watch the full demo</a></span>
+    </div>
+  </div>
+  <div class="art">
+    <img src="img/read-bench.jpg" loading="lazy" width="640" height="477" alt="A man on a park bench under a willow tree">
+    <img src="img/read-kite.jpg" loading="lazy" width="640" height="477" alt="A boy looking up at a kite">
+    <img src="img/read-man.jpg" loading="lazy" width="640" height="477" alt="A young man in a dark park at night">
+    <img src="img/reader.jpg" loading="lazy" width="572" height="410" alt="Two bearded men facing each other under a lamp">
+  </div>
+  <p class="small cap2">Pictures the companion drew from passages and characters in a novel.</p>
+</section>
+
+<style>
+.other{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(28px,5vw,90px);align-items:start}
+.other img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.sites{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px clamp(20px,3vw,48px);margin-top:clamp(20px,3vw,44px)}
+.sites button{display:grid;gap:4px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sites .shot{display:block;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);margin-bottom:10px}
+.sites img{border:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.sites button:hover img{scale:1.04}
+.sites b{font-weight:760;font-stretch:114%;font-size:clamp(1.15rem,1.6vw,1.5rem);line-height:1.15}
+.sites .tag{color:var(--soft);font-size:15px}
+.sites .see{font-weight:600;text-decoration:underline;text-underline-offset:.22em;margin-top:4px}.sites button:hover .see{color:var(--violet)}
+.pop{border:0;padding:0;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--paper);color:var(--ink)}
+.pop::backdrop{background:rgba(8,8,12,.72)}
+.pop>img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block}
+.pop>div{padding:clamp(20px,3vw,34px)}.pop p{margin:10px 0 0}.pop .row{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:20px}
+.other .txt{display:grid;gap:14px;justify-items:start}
+@media(max-width:860px){.other{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap other" id="other">
+  <div class="txt">
+    <h2 style="font-size:clamp(1.6rem,2.9vw,2.9rem)">Other work</h2>
+    <div class="brand" style="align-items:center;gap:12px;flex-direction:row"><img src="img/logo-washnet.png" width="44" height="51" alt="WASHNet logo" style="border:0;width:44px"><h3>WASHNet, Khyber Pakhtunkhwa</h3></div>
+    <p>The provincial government’s portal for water, sanitation and hygiene. I built its public map of who is working where: 9,314 interventions across all 35 districts, with search, filters and a data download. I also design its newsletter.</p>
+    <span class="gos"><a class="go" href="washnet.html">More about it</a><a class="go" href="https://washnet.pndkp.gov.pk/">Visit WASHNet</a></span>
+    <p class="small">Built with WordPress, PHP and Leaflet.</p>
+  </div>
+  <img src="img/washnet.jpg" width="1800" height="973" loading="lazy" alt="The WASHNet map, with thousands of coloured dots across Khyber Pakhtunkhwa">
+  <div class="sites" id="sites"></div>
+</section>
+<dialog class="pop" id="pop" aria-labelledby="popName"><img id="popPic" alt=""><div><h3 id="popName"></h3><p class="small" id="popTag"></p><div id="popText"></div><div class="row"><a class="go" id="popLink">Visit the site</a><button class="pill" type="button" id="popClose">Close</button></div></div></dialog>
+
+<style>
+.about{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px clamp(28px,5vw,90px);align-items:start}
+.about img{width:100%;max-width:520px;height:auto;display:block}
+.about .txt{display:grid;gap:22px}
+.jobs{margin:8px 0 0;padding:0;list-style:none}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.jobs b{font-weight:680}.jobs span{color:var(--soft)}
+.jobs span:nth-child(3){grid-column:1/-1}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.facts h3{font-size:1.15rem}.facts p{margin:6px 0 0}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}.jobs li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap about" id="about">
+  <img src="img/ijaz.jpg" width="838" height="1152" loading="lazy" alt="Ijaz Ul Haq in a navy suit and tie, outdoors in front of a stone wall">
+  <div class="txt">
+    <h2>I like the whole path, from odd idea to working thing.</h2>
+    <p class="lead">I studied data science in Peshawar and now live in Islamabad. On the research side I care about how we judge generated images. On the product side I build tools that make pictures people want to look at. Each side keeps the other honest.</p>
+    <ul class="jobs">
+      <li><b>Founder, Drawlore</b><span>Aug 2026 to now</span></li>
+      <li><b>Founder, Comiker</b><span>Apr 2026 to now</span></li>
+      <li><b>Data Management Officer</b><span>Feb 2026 to now</span><span>UNICEF and the Planning &amp; Development Department, Khyber Pakhtunkhwa</span></li>
+      <li><b>Volunteer web developer</b><span>2026</span><span>Eman Welfare Society. Designed and built the non-profit’s website for free</span></li>
+      <li><b>Research Assistant</b><span>Aug to Nov 2025</span><span>Centre for Disaster Preparedness and Management, University of Peshawar</span></li>
+      <li><b>Data Scientist</b><span>Oct 2024 to Jul 2025</span><span>QuickEase. Recommendation and prediction models, RAG chatbots, data pipelines on AWS and GCP</span></li>
+    </ul>
+    <div class="facts">
+      <div><h3>Education</h3><p>BSc Data Science, Institute of Management Sciences, Peshawar, 2021 to 2025. CGPA 3.65 of 4.00 with distinction, on a merit scholarship throughout.</p></div>
+      <div><h3>Languages</h3><p>English (IELTS Academic 8.5), Urdu and Pashto.</p></div>
+      <div><h3>Tools</h3><p>Python, PyTorch, TensorFlow, LangChain, Flask, React Native, PostgreSQL, Docker, AWS and GCP.</p></div>
+      <div><h3>Certificates</h3><p><a href="https://www.coursera.org/account/accomplishments/verify/BMKP7RDH5Z5P">Sequence Models</a>, <a href="https://www.coursera.org/account/accomplishments/verify/M84S5EGGW6K8">Linear Algebra for ML</a>, <a href="https://www.coursera.org/account/accomplishments/verify/ELK6YPMBNGML">TensorFlow</a> and <a href="https://www.coursera.org/account/accomplishments/verify/V5VD2H8URUZC">Statistics with Python</a>.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.end{background:#4b1fb8;color:#fff;padding:clamp(56px,8vw,120px) var(--pad) 32px}
+.end a:hover{color:#ffb021}.end :focus-visible{outline-color:#ffb021}
+.end p{margin:0 0 18px;max-width:56ch;font-size:clamp(17px,1.35vw,20px)}
+.end .mail{display:inline-block;font-weight:820;font-stretch:122%;font-size:clamp(1.35rem,5.4vw,6rem);line-height:1.05;letter-spacing:-.035em;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.end ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:clamp(36px,5vw,72px) 0 0;padding:0}
+.end h2{margin-bottom:18px}
+.ask{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 clamp(34px,4.6vw,64px)}
+.ask a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;background:#fff;color:#0c0d10;font-weight:650;text-decoration:none}.ask a:hover{background:#ffb021;color:#0c0d10}
+.copy{display:flex;align-items:center;min-height:44px;margin-top:16px;padding:0;border:0;background:none;color:inherit;font:600 16px/1.2 "Mona Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}.copy:hover{color:#ffb021}
+.end li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+</style>
+<footer class="end" id="contact">
+  <h2>Write to me</h2>
+  <p>I’m open to Master’s programmes, research and AI roles. Pick what it’s about and your email app opens with the subject filled in.</p>
+  <div class="ask">
+    <a href="mailto:ijazzia99@gmail.com?subject=Research%20or%20a%20Master%E2%80%99s&amp;body=Hi%20Ijaz%2C%0A%0A">Research or a Master’s</a>
+    <a href="mailto:ijazzia99@gmail.com?subject=A%20job%20or%20a%20project&amp;body=Hi%20Ijaz%2C%0A%0A">A job or a project</a>
+    <a href="mailto:ijazzia99@gmail.com?subject=A%20question%20about%20your%20paper&amp;body=Hi%20Ijaz%2C%0A%0A">My paper</a>
+    <a href="mailto:ijazzia99@gmail.com?subject=Hello&amp;body=Hi%20Ijaz%2C%0A%0A">Just saying hello</a>
+  </div>
+  <a class="mail" href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a>
+  <button class="copy" type="button" id="copy">Copy my email address</button>
+  <ul>
+    <li><a href="cv.html">CV</a></li>
+    <li><a href="https://github.com/ijazzia7">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></li>
+    <li><a href="https://orcid.org/0009-0002-6030-5247">ORCID</a></li>
+    <li><a href="https://doi.org/10.5281/zenodo.24461167">Paper</a></li>
+  </ul>
+</footer>
+
+<script src="projects.js"></script>
+<script>
+{
+/* The timeline at the top. Each project's picture forms out of noise, holds, then dissolves into the next.
+   Colour appears where you look. The projects themselves live in projects.js. */
+const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const field=$('field'),cv=$('gl'),line=$('line'),see=$('see'),hold=$('hold');
+const stops=PROJECTS.filter(p=>p.timeline).map(p=>({name:p.name,logo:p.logo,start:p.start,page:p.page,...p.timeline}));
+const FORM=2.3,STAY=8,LEAVE=.75;
+
+stops.forEach((s,i)=>{
+  const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),d=document.createElement('span'),t=document.createElement('span');
+  b.type='button';
+  if(s.logo){const g=new Image;g.src=s.logo;g.alt='';n.append(g)}
+  n.append(s.name);d.textContent=s.date;t.textContent=s.note;t.className='note';
+  b.append(n,d,t);b.addEventListener('click',()=>{paused=true;say();go(i)});li.append(b);line.append(li);s.b=b;
+});
+
+let i=Math.max(0,stops.findIndex(s=>s.start)),next=-1,t=0,out=0,form=0,paused=still;
+const say=()=>{hold.textContent=paused?'Play':'Pause'};
+hold.hidden=still;hold.addEventListener('click',()=>{paused=!paused;say();if(!paused)t=Math.min(t,FORM)});say();
+function mark(){
+  stops.forEach((s,k)=>{s.b.setAttribute('aria-current',k===i);s.b.style.setProperty('--p',0)});
+  see.href=stops[i].page||stops[i].link;see.setAttribute('aria-label','See this project: '+stops[i].name);
+  const b=stops[i].b,l=b.offsetLeft-parseFloat(getComputedStyle(line).paddingLeft);
+  if(line.scrollWidth>line.clientWidth+4)line.scrollTo({left:l,behavior:still?'auto':'smooth'});
+}
+function go(k){
+  if(still){i=k;enter();return}
+  if(k===i&&next<0){t=Math.max(t,FORM);return}
+  next=k;out=0;
+}
+function enter(){next=-1;t=0;mark();load(stops[i]).then(()=>{if(stops[i].el)draw();if(still)frame(0)});load(stops[(i+1)%stops.length])}
+
+/* Pictures are fetched as blobs so the canvas may read them. */
+function load(s){
+  return s.wait??=(async()=>{
+    const url=URL.createObjectURL(await(await fetch(s.picture)).blob());
+    if(/\.(mp4|webm)$/i.test(s.picture)){
+      const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=url;
+      await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=no;setTimeout(ok,4000);v.load()});
+      if(still)v.currentTime=6;else v.play().catch(()=>{});
+      s.el=v;s.w=v.videoWidth;s.h=v.videoHeight;s.live=true;
+    }else{const g=new Image;g.src=url;await g.decode();s.el=g;s.w=g.naturalWidth;s.h=g.naturalHeight}
+  })().catch(e=>console.warn('Could not load',s.picture,e));
+}
+const art=document.createElement('canvas'),ac=art.getContext('2d');let dirty=false;
+function draw(){
+  const s=stops[i];if(!s.el||!s.w)return;
+  const k=Math.max(art.width/s.w,art.height/s.h),w=s.w*k,h=s.h*k;
+  ac.drawImage(s.el,(art.width-w)*(s.focus??.5),(art.height-h)/2,w,h);dirty=true;
+}
+
+/* Attention: a small grid of numbers. Looking raises it, time lowers it. */
+const GX=120;let GY=40,att=new Float32Array(GX*GY),bytes=new Uint8Array(GX*GY),W=0,H=0,S=1;
+function look(x,y,r,power,dt){
+  const cx=x*GX,cy=y*GY,R=r*GX;
+  for(let j=Math.max(0,cy-R*1.6|0);j<=Math.min(GY-1,cy+R*1.6);j++)for(let k=Math.max(0,cx-R*1.6|0);k<=Math.min(GX-1,cx+R*1.6);k++){
+    const d=Math.hypot(k+.5-cx,j+.5-cy)/R,g=1.25*Math.exp(-(d**4)*.9),n=j*GX+k;
+    if(g>att[n])att[n]+=(g-att[n])*(1-Math.exp(-power*dt));
+  }
+}
+let ptr=null,moved=-1e9;
+const move=e=>{const r=field.getBoundingClientRect();ptr={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};moved=performance.now()};
+field.addEventListener('pointermove',move);field.addEventListener('pointerdown',move);field.addEventListener('pointerleave',()=>{ptr=null});
+
+const gl=cv.getContext('webgl',{antialias:false,alpha:false});let u={},tA,tW;
+const FS=`precision highp float;
+uniform vec2 res;uniform float px,time,form,lift;uniform sampler2D art,att;
+float hash(vec2 p,float s){vec3 q=fract(vec3(p.xyx)*.1031+s*.0731);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+vec3 heat(float t){vec3 v=vec3(.29,.12,.72),k=vec3(.93,.16,.47),a=vec3(1.,.69,.13);return t<.5?mix(v,k,t*2.):mix(k,a,t*2.-1.);}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
+  float j=hash(floor(p/(20.*px)),3.)-.5,m=clamp(form*1.25-.12+j*.24*(1.-form),0.,1.);
+  /* big blocks first, then finer ones, like an image being generated */
+  float c=(m<.3?26.:m<.5?13.:m<.72?6.:2.)*px;
+  vec3 soft=texture2D(art,(floor(p/c)+.5)*c/res).rgb;
+  float L=pow(dot(soft,vec3(.3,.59,.11)),lift);
+  float tick=floor(time*(m>.9?5.:8.)),gs=(m<.72?3.:2.)*px;vec2 g=floor(p/gs);
+  float n=.5*(hash(g,tick)+hash(g+71.,tick))-.5;
+  float grey=clamp(mix(.6,L,smoothstep(.08,.95,m))+n*mix(1.75,.42,smoothstep(.15,1.,m)),0.,1.);
+  /* where you look: full detail and colour, with a warm edge */
+  float a=texture2D(att,p/res).r*1.25*smoothstep(.55,1.,m)+(hash(floor(p/(9.*px)),1.)-.5)*.16;
+  vec3 pic=pow(texture2D(art,p/res).rgb,vec3(mix(1.,lift,.7)));
+  vec3 col=mix(vec3(grey),pic+n*.07,smoothstep(.45,.85,a));
+  vec2 e=vec2(26.*px,0.);vec2 sl=vec2(texture2D(att,(p+e)/res).r-texture2D(att,(p-e)/res).r,texture2D(att,(p+e.yx)/res).r-texture2D(att,(p-e.yx)/res).r);
+  float rim=smoothstep(.12,.34,a)*(1.-smoothstep(.45,.8,a))*smoothstep(.10,.34,length(sl));
+  col=mix(col,mix(heat(clamp((a-.14)/.55,0.,1.)),vec3(1.),grey*.75),rim*.62);
+  /* the field thins out to paper at its top and bottom */
+  float y=p.y/res.y,den=smoothstep(0.,.09,y)*(1.-smoothstep(.80,1.,y));
+  col=mix(vec3(1.),col,step(hash(floor(p/(3.*px)),tick+9.),den*1.12));
+  gl_FragColor=vec4(col,1.);
+}`;
+function tex(unit){const o=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,o);
+  for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return o}
+if(gl){
+  const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));
+  gl.bindAttribLocation(pr,0,'v');gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  for(const n of['res','px','time','form','lift','art','att'])u[n]=gl.getUniformLocation(pr,n);
+  tW=tex(0);tA=tex(1);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.uniform1i(u.art,0);gl.uniform1i(u.att,1);
+}else{field.replaceChild(art,cv);art.style.cssText='position:absolute;inset:0;width:100%;height:100%'}
+
+function frame(now){
+  if(!gl)return;
+  for(let k=0;k<att.length;k++)bytes[k]=Math.min(255,att[k]*204);
+  gl.viewport(0,0,W,H);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tA);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,GX,GY,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,bytes);
+  if(dirty){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tW);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,art);dirty=false}
+  gl.uniform2f(u.res,W,H);gl.uniform1f(u.px,S);gl.uniform1f(u.time,now/1000%600);gl.uniform1f(u.form,form);gl.uniform1f(u.lift,stops[i].lift??1);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+const ease=x=>x*x*(3-2*x);
+function step(now,dt){
+  const s=stops[i],busy=ptr&&now-moved<2500;
+  if(s.el&&!(t>FORM&&(paused||busy)))t+=dt;
+  if(t>STAY&&next<0&&!paused){next=(i+1)%stops.length;out=0}
+  form=ease(Math.min(1,t/FORM));
+  if(next>=0){out+=dt;form*=1-ease(Math.min(1,out/LEAVE));if(out>=LEAVE){i=next;enter();form=0}}
+  s.b.style.setProperty('--p',i!==stops.indexOf(s)?0:paused&&t>FORM?1:Math.min(1,t/STAY).toFixed(3));
+  const fade=Math.exp(-dt*.95);for(let k=0;k<att.length;k++)att[k]*=fade;
+  if(form>.6){
+    if(busy)look(ptr.x,ptr.y,W/S<700?.3:.15,7,dt);
+    else{const q=now/1000;look(.5+.34*Math.sin(q*.3),.5+.16*Math.sin(q*.53+1),(W/S<700?.3:.13)+.05*Math.min(1,Math.max(0,t-FORM)/4),2.4,dt)}
+  }
+  if(s.live&&s.el?.readyState>1&&next<0)draw();
+  frame(now);
+}
+function size(){
+  const r=field.getBoundingClientRect();S=Math.min(devicePixelRatio||1,2);
+  W=cv.width=art.width=Math.round(r.width*S);H=cv.height=art.height=Math.round(r.height*S);S*=Math.max(.8,Math.min(1.3,r.width/1440));
+  GY=Math.round(GX*r.height/r.width);att=new Float32Array(GX*GY);bytes=new Uint8Array(GX*GY);
+  if(still){form=1;t=FORM;att.fill(1.25)}
+  draw();frame(0);
+}
+let last=0,vis=true;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(field);
+const loop=now=>{const dt=Math.min(.05,(now-last)/1000||.016);last=now;if(vis)step(now,dt);requestAnimationFrame(loop)};
+size();enter();
+const ro=new ResizeObserver(()=>{if(Math.abs(field.clientWidth*Math.min(devicePixelRatio||1,2)-W)>1)size()});ro.observe(field);
+if(!still)requestAnimationFrame(loop);
+
+/* The "More research and models" list, also from projects.js */
+const more=$('moreList');
+for(const p of PROJECTS)if(p.list){
+  const li=document.createElement('li'),tile=document.createElement('div'),h=document.createElement('h3'),g=new Image,side=document.createElement('div'),x=document.createElement('p'),a=document.createElement('a');
+  tile.className='tile'+(p.list.title?' own '+p.list.title:'');g.src=p.list.picture;g.alt='';g.loading='lazy';h.textContent=p.name;tile.append(g);
+  if(p.list.reveal){const v=new Image;v.src=p.list.reveal;v.alt='';v.className='wipe';tile.append(v)}
+  tile.append(h);
+  x.textContent=p.list.text;side.append(x);
+  const go=document.createElement('span');go.className='gos';
+  if(p.page){const m=document.createElement('a');m.className='go';m.href=p.page;m.textContent='Open the project';m.setAttribute('aria-label','Open the project: '+p.name);go.append(m)}
+  if(p.list.link){a.className='go';a.href=p.list.link;a.textContent=p.list.label||'See more';go.append(a)}
+  side.append(go);let box=tile;
+  if(p.page){box=document.createElement('a');box.href=p.page;box.tabIndex=-1;box.setAttribute('aria-hidden','true');box.append(tile)}
+  li.append(box,side);more.append(li);
+}
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* FID against AAF. Signal-to-floor ratios from Table 6 of the paper. */
+const PAIRS=[
+  ['All four, median',1.2,2.1,40.0],
+  ['Enlarged heart or fluid',1.3,2.8,48.4],
+  ['Enlarged heart or aorta',1.1,1.5,34.9],
+  ['Fluid or thickened lining',1.2,1.8,45.2],
+  ['Aorta or lung scarring',1.4,2.4,9.4]];
+const NAMES=['FID','FID with a radiology encoder','AAF'],TOP=58;
+$('bars').innerHTML=NAMES.map((n,i)=>`<div class="bar${i===2?' aaf':''}"><b>${n}</b><div class="track"><div class="fill"></div><span class="val"></span></div></div>`).join('');
+$('pairs').innerHTML=PAIRS.map((p,i)=>`<button class="pill" type="button" data-i="${i}">${p[0]}</button>`).join('');
+function show(i){
+  const v=PAIRS[i].slice(1);
+  document.querySelectorAll('#bars .track').forEach((t,k)=>{const w=v[k]/TOP*100+'%';t.children[0].style.width=w;t.children[1].style.left=w;t.children[1].textContent=v[k].toFixed(1)+'×'});
+  document.querySelectorAll('#pairs button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+}
+$('pairs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(0);
+
+/* The generator's own samples, by training step (Figure 6, run 1). */
+const STEPS=['1,000','2,000','4,000','6,000','8,000','12,000','20,000','30,000'];
+function train(k){
+  $('stepOut').textContent='Step '+STEPS[k];
+  $('step').setAttribute('aria-valuetext','Step '+STEPS[k]);
+  document.querySelectorAll('.xr').forEach((x,r)=>{x.style.backgroundPosition=`${k/7*100}% ${r/2*100}%`});
+  const early=k<3;
+  $('stepHead').textContent=early?'So far, FID and AAF agree.':'From here on, they stop agreeing.';
+  $('stepText').textContent=early
+    ?'While noise is turning into anything that looks like a chest, both metrics rank the checkpoints in the same order.'
+    :'From about step 6,000 the samples consistently look like X-rays. This is when researchers pick a checkpoint, and it’s when the two rankings become unrelated (Spearman 0.13 and 0.16 in two runs).';
+}
+$('step').addEventListener('input',e=>{auto=false;train(+e.target.value)});
+let auto=!calm;train(7);
+new IntersectionObserver((es,o)=>{          // plays once, the first time it is seen
+  if(!es[0].isIntersecting)return;o.disconnect();if(!auto)return;
+  let k=0;const go=()=>{if(!auto)return;$('step').value=k;train(k);if(++k<8)setTimeout(go,k<4?520:380)};go();
+},{threshold:.45}).observe($('xrs'));
+
+/* Drawlore films: silent while in view, sound only when asked. */
+const film=$('film'),snd=$('sound');let seen=false;
+const say=()=>{snd.textContent=film.muted?'Play with sound':'Mute'};
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen){if(!calm)film.play().catch(()=>{})}else film.pause()},{threshold:.3}).observe(film);
+document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>{
+  const n=b.dataset.film;document.querySelectorAll('[data-film]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  film.poster=`img/drawlore-${n}.jpg`;film.src=`img/drawlore-${n}.mp4`;
+  film.setAttribute('aria-label',n==='languages'?'Doodle video made with Drawlore, narrated in Urdu, Arabic, Spanish and German':'Doodle story made with Drawlore, about a man selling umbrellas where it never rains');
+  film.play().catch(()=>{});
+}));
+snd.addEventListener('click',()=>{film.muted=!film.muted;if(!film.muted)film.currentTime=0;film.play().catch(()=>{});say()});
+film.addEventListener('volumechange',say);
+
+const book=$('book');
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!calm)book.play().catch(()=>{});else book.pause()},{threshold:.25}).observe(book);
+if(calm)book.controls=true;
+
+RESEARCH.forEach(r=>{const l=document.createElement('li'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=r.topic;p.textContent=r.why;l.append(h,p);$('ahead').append(l)});
+
+/* Other websites, from projects.js */
+const pop=$('pop');
+SITES.forEach(w=>{
+  const b=document.createElement('button'),f=document.createElement('span'),g=new Image,n=document.createElement('b'),t=document.createElement('span'),v=document.createElement('span');
+  b.type='button';b.setAttribute('aria-haspopup','dialog');f.className='shot';g.src=w.picture;g.alt='';g.loading='lazy';f.append(g);
+  n.textContent=w.name;t.className='tag';t.textContent=w.tag;v.className='see';v.textContent='View more';b.append(f,n,t,v);
+  b.addEventListener('click',()=>{
+    $('popPic').src=w.picture;$('popPic').alt='Home page of '+w.name;$('popName').textContent=w.name;$('popTag').textContent=w.tag;$('popLink').href=w.link;
+    $('popText').replaceChildren(...w.text.map(x=>{const p=document.createElement('p');p.textContent=x;return p}));pop.showModal();
+  });
+  $('sites').append(b);
+});
+$('popClose').addEventListener('click',()=>pop.close());
+pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
+
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('ijazzia99@gmail.com');e.target.textContent='Copied'}catch{e.target.textContent='Couldn’t copy. Please select it instead.'}setTimeout(()=>e.target.textContent='Copy my email address',2200)});
+
+/* Comic strip */
+const strip=$('strip'),cards=[...strip.children],way=calm?'auto':'smooth';
+const nudge=d=>strip.scrollBy({left:d*(cards[1].offsetLeft-cards[0].offsetLeft),behavior:way});
+const ends=()=>{$('prev').disabled=strip.scrollLeft<8;$('next').disabled=strip.scrollLeft+strip.clientWidth>strip.scrollWidth-8};
+$('prev').addEventListener('click',()=>nudge(-1));$('next').addEventListener('click',()=>nudge(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();nudge(e.key==='ArrowRight'?1:-1)}});
+strip.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends();
+}
+</script>
+</body>
+</html>

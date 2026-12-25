@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anatomical Attention Fidelity, Ijaz Ul Haq</title>
+<meta name="description" content="A metric that compares where a classifier finds disease in two sets of chest X-rays.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath fill=%22%234b1fb8%22 d=%22M0 0h8v8H0z%22/%3E%3Cpath fill=%22%23ec2a79%22 d=%22M2 2h4v4H2z%22/%3E%3Cpath fill=%22%23ffb021%22 d=%22M3 3h2v2H3z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<style>
+
+body{--hot:#ec2a79}
+.top{background:#000;color:#fff}.top a:hover{color:#ffb021}
+.hero{background:#000;color:#fff;--soft:#b3b8c0;--ink:#fff;--paper:#000;padding:0 var(--pad) clamp(36px,4vw,60px)}
+.hero .maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.7vw,10px);margin:0 calc(var(--pad)*-1)}
+.hero figure{margin:0;position:relative}.hero .maps img{width:100%;aspect-ratio:1/.82;object-fit:cover}
+.hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 10px;font-size:clamp(13px,1.1vw,16px);line-height:1.3;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
+.say{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,90px);align-items:end;padding:clamp(24px,3vw,46px) 0 clamp(24px,3vw,44px)}
+.say h1{font-size:clamp(2rem,5.6vw,6.2rem)}.hero .btn{background:#fff;color:#000;border-color:#fff}.hero .btn:hover{background:#ffb021;border-color:#ffb021;color:#000}
+.grids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,48px);margin-top:clamp(28px,4vw,56px);align-items:center}
+.grids figure{margin:0}.grids figcaption{margin-top:10px;font-size:15px}
+.g{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;background:#12062b;touch-action:manipulation}.g i{display:block;transition:background .25s}
+#gb{cursor:crosshair}
+.reads{display:grid;gap:16px}.reads div{border-top:1.5px solid var(--ink);padding-top:10px}.reads span{display:block;font-size:15px}
+.reads b{font-weight:820;font-stretch:122%;font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:1.05;letter-spacing:-.03em}.reads .hot b{color:#d3175f}
+.how{background:#f1f0f4}.how h2{margin-bottom:clamp(24px,3vw,44px)}.how .steps li{border-color:#c9c5d4}
+.set{display:grid;gap:8px}.set b{font-weight:650}
+.pill:disabled{opacity:.35;cursor:not-allowed}
+.big output{display:block;font-weight:850;font-stretch:125%;font-size:clamp(5rem,15vw,15rem);line-height:.86;letter-spacing:-.055em}
+.big>p:nth-of-type(1){font-weight:680;font-size:clamp(18px,1.6vw,23px);margin:14px 0 18px}
+.meter{height:22px;background:#e6e7ea;margin-bottom:16px}.meter div{height:100%;background:var(--heat);background-size:var(--w,100%) 100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.checks{border-top:1.5px solid var(--ink)}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,64px);margin-top:clamp(24px,3vw,44px)}.cols div{display:grid;gap:8px;align-content:start}
+.rep{background:#4b1fb8;color:#fff;--soft:#d6cbf5;--ink:#fff;--paper:#4b1fb8;--line:rgba(255,255,255,.3)}.rep :focus-visible{outline-color:#ffb021}
+.pick{margin:clamp(24px,3vw,44px) 0 10px;gap:8px 28px}
+.plot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px clamp(24px,4vw,64px);align-items:center}
+#sc{width:100%;height:clamp(300px,36vw,480px);overflow:visible}#sc text{fill:#fff;font-size:14px}#sc circle{fill:#ffb021;transition:cx .6s cubic-bezier(.2,.8,.2,1),cy .6s cubic-bezier(.2,.8,.2,1)}#sc .lab{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#rho{font-weight:820;font-stretch:122%;font-size:clamp(2.4rem,5vw,5rem);line-height:1;letter-spacing:-.03em}
+.after{margin-top:clamp(24px,3vw,44px)}
+@media(max-width:860px){.say,.plot,.cols{grid-template-columns:minmax(0,1fr)}.hero .maps img{aspect-ratio:1/1.25}.grids{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reads{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="index.html">Ijaz Ul Haq</a>
+  <nav aria-label="Main"><a href="index.html#research">Research</a><a href="index.html#products">Products</a><a href="hobbies.html">Hobbies</a><a href="cv.html">CV</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <div class="maps" role="img" aria-label="Three heatmaps. The first two, from different patients with the same disease, are almost identical. The third, from a different disease, is not.">
+    <figure><img src="img/map-a.jpg" alt=""><figcaption>Enlarged heart, 500 X-rays</figcaption></figure>
+    <figure><img src="img/map-b.jpg" alt=""><figcaption>Enlarged heart, 500 from other patients</figcaption></figure>
+    <figure><img src="img/map-c.jpg" alt=""><figcaption>Fluid around the lungs, 500 X-rays</figcaption></figure>
+  </div>
+  <div class="say">
+    <h1>Anatomical Attention Fidelity</h1>
+    <div class="txt">
+      <p class="lead">Generated X-rays are being used to train medical AI. The usual score for them, FID, can barely tell one disease from another. I built a metric that can.</p>
+      <div class="row"><a class="btn" href="https://doi.org/10.5281/zenodo.24461167">Read the paper</a><button class="pill" type="button" id="cite">Copy citation</button></div>
+    </div>
+  </div>
+  <ul class="facts"><li><b>First author</b>Method, code, analysis, writing</li><li><b>Preprint, version 2</b>November 2026, 34 pages</li><li><b>With</b>Syed Muhammad Hashir and Zoraiz Zia</li><li><b>Data</b>VinDr-CXR, labelled by radiologists</li></ul>
+</section>
+
+<section class="wrap toy">
+  <div class="head"><h2>Averaging forgets where things are.</h2><p class="lead">FID boils each image down to one list of averages. Move a finding to the other side of the chest and the average stays the same. Try it: click anywhere in the right-hand chest.</p></div>
+  <div class="grids">
+    <figure><div class="g" id="ga" aria-hidden="true"></div><figcaption>Image A</figcaption></figure>
+    <figure><div class="g" id="gb" role="button" tabindex="0" aria-label="Image B. Use the arrow keys to move the bright spot"></div><figcaption>Image B, click to move the spot</figcaption></figure>
+    <div class="reads" aria-live="polite">
+      <div><span>Difference between the averages</span><b id="avg">0.000</b></div>
+      <div class="hot"><span>Difference between the maps, cell by cell</span><b id="jsd">0.000</b></div>
+      <p class="small">A toy with one feature on an 8 by 8 grid. The second number is the same divergence AAF uses: 0 means identical, 1 means no overlap.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap how">
+  <h2>How AAF scores a set of images</h2>
+  <ol class="steps">
+    <li><h3>Ask a frozen classifier</h3><p>A chest X-ray network looks at each image. Its class activation map shows how much every location adds to the score for one disease.</p></li>
+    <li><h3>Keep the place, drop the volume</h3><p>Each map is rescaled so it sums to one. How strongly the network reacts no longer matters, only where.</p></li>
+    <li><h3>Average over patients, not over positions</h3><p>Hundreds of maps become one mean map per group. Single maps can be unreliable. Averages of hundreds are steadier.</p></li>
+    <li><h3>Compare cell by cell</h3><p>The two mean maps are compared with the Jensen-Shannon divergence. The classifier never sees generated images while it trains, and never trains the generator, so the score stays independent.</p></li>
+  </ol>
+</section>
+
+<section class="wrap abl">
+  <div class="two top0">
+    <div class="txt"><h2>Two fixes that multiply</h2>
+      <p class="lead">I changed one thing at a time to find out why FID fails. A better network helps. Keeping position helps. Together they do far more than either alone.</p>
+      <div class="set"><b>Network trained on</b><div class="row" data-k="net"><button class="pill" type="button" data-v="0">Everyday photos</button><button class="pill" type="button" data-v="1">Chest X-rays</button></div></div>
+      <div class="set"><b>Position</b><div class="row" data-k="pos"><button class="pill" type="button" data-v="0">Averaged away</button><button class="pill" type="button" data-v="1">Kept</button></div></div>
+      <div class="set"><b>Map shows</b><div class="row" data-k="cls"><button class="pill" type="button" data-v="0">General activity</button><button class="pill" type="button" data-v="1">One disease</button></div></div>
+      <p class="small" id="ablNote"></p>
+    </div>
+    <div class="big" aria-live="polite"><output id="ablNum">1.24×</output><p id="ablName">This is FID</p><div class="meter"><div id="ablBar"></div></div><p class="small">How much further a different disease moves the score than different patients with the same disease. 1× means it can’t tell. Median over four pairs of diseases (Table 8).</p></div>
+  </div>
+</section>
+
+<section class="wrap checks">
+  <h2>Trying to prove myself wrong</h2>
+  <div class="cols">
+    <div><h3>A split that means nothing</h3><p>I divided the same patients by file name, A to Z. AAF stayed at its floor. A real change of disease moved it 26 times further. FID moved 1.4 times further.</p></div>
+    <div><h3>Other patients</h3><p>Four random divisions gave ratios between 15× and 49×. That’s a wide range, so the paper reports medians. FID stayed between 1.3× and 1.4×.</p></div>
+    <div><h3>Another classifier</h3><p>A ResNet-50 in place of the DenseNet-121 still gave 21.1×, in line with it being weaker at spotting an enlarged heart.</p></div>
+  </div>
+</section>
+
+<section class="wrap rep">
+  <div class="head"><h2>The result I had to take back</h2><p class="lead">In version 1, AAF seemed to predict which generator would make the best training data. So I trained the generator again, twice. The pattern vanished.</p></div>
+  <div class="row pick"><span class="row" id="runs"></span><span class="row" id="mets"></span></div>
+  <div class="plot"><svg id="sc" role="img" aria-label="Scatter plot of the metric against how well a classifier trained on the images did"></svg><div class="txt"><output id="rho"></output><p id="rhoText"></p><p class="small">Each dot is one saved generator, labelled with its training step. If the metric worked, the dots would fall from top left to bottom right. Values from Tables A1 to A3.</p></div></div>
+  <p class="lead after">I reported it as a negative result. One training run can make almost any metric look good, and most checks like this use only one.</p>
+</section>
+
+<section class="wrap lim">
+  <div class="two top0"><div class="txt"><h2>What it can’t say yet</h2></div>
+  <div class="txt"><p>One dataset, one target disease and one modest generator. An enlarged heart is big and central, which probably makes it the easiest case for a metric like this. AAF tells you that two groups differ, not which disease changed.</p><p>The next tests are small findings near the edge of the lung, diffusion models, and many separately trained generators.</p><a class="go" href="mailto:ijazzia99@gmail.com">Ask me for the code</a></div></div>
+</section>
+
+</main>
+<a class="next" href="drawlore.html"><span><i>Next project</i><b>Drawlore</b><i>One line becomes a film that draws itself</i></span><img src="img/story-6.jpg" loading="lazy" alt=""></a>
+<footer class="end"><a href="index.html">All projects</a><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a><a href="https://github.com/ijazzia7">GitHub</a><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></footer>
+<script src="page.js"></script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+$('cite').onclick=async e=>{const t='@misc{ulhaq2026aaf,\n  title={Anatomical Attention Fidelity: A Spatial Metric for Evaluating Synthetic Chest Radiographs},\n  author={Ul Haq, Ijaz and Hashir, Syed Muhammad and Zia, Zoraiz},\n  year={2026}, note={Preprint, version 2}, doi={10.5281/zenodo.24461167}\n}';
+  try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch{e.target.textContent='Could not copy'}setTimeout(()=>e.target.textContent='Copy citation',2000)};
+
+/* the averaging toy */
+const N=8,blob=(cx,cy)=>Array.from({length:N*N},(_,k)=>{const x=k%N,y=k/N|0;return Math.exp(-((x-cx)**2+(y-cy)**2)/1.6)});
+const heat=v=>{const s=[[18,6,43],[75,31,184],[236,42,121],[255,176,33],[255,240,190]],p=Math.min(3.999,v*4),i=p|0,f=p-i;return`rgb(${s[i].map((c,j)=>c+(s[i+1][j]-c)*f|0)})`};
+for(const g of[$('ga'),$('gb')])g.innerHTML='<i></i>'.repeat(N*N);
+const paint=(g,m)=>m.forEach((v,k)=>g.children[k].style.background=heat(v));
+const A=blob(2,4);let bx=2,by=4;
+const norm=m=>{const s=m.reduce((a,b)=>a+b);return m.map(v=>v/s)};
+function toy(){const B=blob(bx,by);paint($('ga'),A);paint($('gb'),B);const p=norm(A),q=norm(B);let d=0;
+  p.forEach((a,k)=>{const b=q[k],m=(a+b)/2;if(a>0)d+=a*Math.log2(a/m)/2;if(b>0)d+=b*Math.log2(b/m)/2});
+  const av=x=>x.reduce((a,b)=>a+b)/x.length;
+  $('avg').textContent=Math.abs(av(p)-av(q)).toFixed(3);$('jsd').textContent=d.toFixed(3)}
+const lim=v=>Math.max(1,Math.min(N-2,v));
+$('gb').addEventListener('click',e=>{const k=[...$('gb').children].indexOf(e.target);if(k>=0){bx=lim(k%N);by=lim(k/N|0);toy()}});
+$('gb').addEventListener('keydown',e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();bx=lim(bx+m[0]);by=lim(by+m[1]);toy()}});
+toy();new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(()=>{if(bx===2){bx=5;by=3;toy()}},900)}},{threshold:.6}).observe($('gb'));
+
+/* the ablation: Table 8 */
+const st={net:0,pos:0,cls:0},V={'000':[1.24,'This is FID'],'100':[5.7,'FID with a chest X-ray network'],'010':[3.9,'Position kept, everyday network'],'110':[28,'Both fixes together'],'111':[40,'This is AAF']};
+function abl(){
+  if(!(st.net&&st.pos))st.cls=0;
+  const[v,n]=V[''+st.net+st.pos+st.cls];$('ablNum').textContent=v+'×';$('ablName').textContent=n;$('ablBar').style.width=v/40*100+'%';
+  document.querySelectorAll('[data-k]').forEach(r=>[...r.children].forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.v===st[r.dataset.k]);if(r.dataset.k==='cls'&&b.dataset.v==='1')b.disabled=!(st.net&&st.pos)}));
+  $('ablNote').textContent=st.net&&st.pos?'':'The disease map needs both fixes: a network that knows chest X-rays, and position.'}
+document.querySelectorAll('[data-k]').forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st[r.dataset.k]=+b.dataset.v;abl()}}));abl();
+
+/* the replication: Tables A1 to A3 and Table 12 */
+const S=[8,12,15,16,18,22,26,28],R=[
+ {n:'First run',a:[.659,.639,1.859,3.349,1.517,1.729,.545,2.276],f:[97.57,77.76,82.32,92.35,86.02,84.84,83.74,98.22],y:[.9431,.9356,.9164,.9133,.9328,.9099,.9483,.9329],r:['−0.74','−0.02'],t:['A strong link. On its own, this would make a good headline.','FID shows nothing.']},
+ {n:'Same seed, other computer',a:[2.504,1.159,1.122,.489,1.104,.576,1.030,1.963],f:[84.89,83.79,84.02,87.29,90.39,87.00,102.78,97.41],y:[.9277,.9240,.9310,.8955,.9205,.9200,.9302,.9180],r:['+0.33','−0.29'],t:['The link has flipped. AAF’s favourite, step 16,000, trained the weakest classifier.','Weak, and not significant.']},
+ {n:'Second seed',a:[1.557,1.382,.556,.844,1.496,1.378,.763,.840],f:[83.84,78.34,86.32,85.21,90.04,96.06,97.12,96.67],y:[.9368,.9422,.9297,.9193,.9233,.9357,.9354,.9278],r:['+0.31','−0.33'],t:['Flipped again. Over all three runs the link is −0.09, which is nothing.','Weak, and not significant. Over all three runs it’s −0.22.']}];
+let run=0,met=0;const sc=$('sc'),ns='http://www.w3.org/2000/svg',el=(t,a={},x='')=>{const o=document.createElementNS(ns,t);for(const k in a)o.setAttribute(k,a[k]);o.textContent=x;sc.append(o);return o};
+$('runs').innerHTML=R.map((r,i)=>`<button class="pill" type="button" data-i="${i}">${r.n}</button>`).join('');
+$('mets').innerHTML=['AAF','FID'].map((r,i)=>`<button class="pill" type="button" data-i="${i}">${r}</button>`).join('');
+let dots=[];
+function build(){const w=sc.clientWidth,h=sc.clientHeight;sc.replaceChildren();sc.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  for(const v of[.90,.92,.94]){const y=py(v,h);el('line',{x1:46,x2:w,y1:y,y2:y,stroke:'rgba(255,255,255,.25)'});el('text',{x:0,y:y+5},v.toFixed(2))}
+  el('text',{x:0,y:14},'How well the trained classifier did (AUC)');el('text',{x:w,y:h-4,'text-anchor':'end'},'Worse score from the metric →'.replace(' →',''));el('text',{x:46,y:h-4},'Better score');
+  dots=S.map(s=>[el('circle',{r:9}),el('text',{class:'lab','text-anchor':'middle'},s+'k')]);draw()}
+const py=(v,h)=>h-34-(v-.89)/(.952-.89)*(h-70);
+function draw(){const w=sc.clientWidth,h=sc.clientHeight,r=R[run],xs=met?r.f:r.a,lo=met?74:.3,hi=met?106:3.6;
+  dots.forEach(([c,t],k)=>{const x=60+(xs[k]-lo)/(hi-lo)*(w-90),y=py(r.y[k],h);c.style.cx=x+'px';c.style.cy=y+'px';t.style.transform=`translate(${x}px,${y-15}px)`});
+  $('rho').textContent=r.r[met];$('rhoText').textContent=r.t[met];
+  [['runs',run],['mets',met]].forEach(([i,v])=>[...$(i).children].forEach((b,k)=>b.setAttribute('aria-pressed',k===v)))}
+$('runs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){run=+b.dataset.i;draw()}});
+$('mets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){met=+b.dataset.i;draw()}});
+const ro=new ResizeObserver(build);ro.observe(sc);
+
+}
+</script>
+</body>
+</html>

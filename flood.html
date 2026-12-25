@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flood extent prediction, Ijaz Ul Haq</title>
+<meta name="description" content="An attention model that fuses thirty geospatial layers into one flood map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath fill=%22%234b1fb8%22 d=%22M0 0h8v8H0z%22/%3E%3Cpath fill=%22%23ec2a79%22 d=%22M2 2h4v4H2z%22/%3E%3Cpath fill=%22%23ffb021%22 d=%22M3 3h2v2H3z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<style>
+
+body{--ink:#10240c;--soft:#50614b;--line:#cfd9c9;--hot:#d42a00}
+.hero{position:relative;padding:0 var(--pad) clamp(28px,4vw,56px)}
+.hero img{width:100%;height:auto}
+.say{display:grid;gap:20px}.say h1{max-width:12ch}
+@media(min-width:900px){.hero img{width:82%;margin-left:18%}.say{margin-top:-25%;max-width:52%}.say h1{font-size:clamp(2.6rem,5.1vw,5.8rem)}.say .lead{max-width:30ch}}
+.att{background:#fff200;--paper:#fff200;--soft:#4b4a10}
+.bars{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:clamp(2px,.4vw,6px);height:clamp(200px,26vw,360px);align-items:end;margin:clamp(26px,3.4vw,50px) 0 12px;border-bottom:2px solid var(--ink)}
+.bars button{height:100%;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:flex-end}
+.bars i{display:block;width:100%;background:#36a300;transition:height .45s cubic-bezier(.2,.8,.2,1),background .45s}.bars button:hover i{outline:2px solid var(--ink)}
+.flow h2{margin-bottom:clamp(24px,3vw,46px)}.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px)}.pipe div{display:grid;gap:6px;align-content:start}
+.pipe b{font-weight:850;font-stretch:125%;font-size:clamp(4rem,9vw,9rem);line-height:.9;letter-spacing:-.05em;color:#ff7a00}.pipe div:nth-child(1) b{color:#36a300}.pipe div:nth-child(2) b{color:#8fce00}.pipe div:nth-child(4) b{color:#f01414}
+.fig{background:#f3f6f0}.fig img{width:100%;max-width:560px;height:auto;mix-blend-mode:multiply}
+@media(max-width:860px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="index.html">Ijaz Ul Haq</a>
+  <nav aria-label="Main"><a href="index.html#research">Research</a><a href="index.html#products">Products</a><a href="hobbies.html">Hobbies</a><a href="cv.html">CV</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <img src="img/flood-map.jpg" width="1500" height="955" alt="Flood map of a branching river, with colours running from green to red along its course">
+  <div class="say"><h1>Thirty layers of data, one flood map</h1><div class="txt"><p class="lead">A model that learns which data matters for predicting how far a river will spread.</p></div></div>
+</section>
+<section class="wrap" style="padding-top:0"><ul class="facts"><li><b>Research Assistant</b>Part time, August to November 2025</li><li><b>Where</b>Centre for Disaster Preparedness and Management, University of Peshawar</li><li><b>My part</b>Helped design, train and test the model, and review the research</li></ul></section>
+
+<section class="wrap att">
+  <div class="head"><h2>Attention is a budget.</h2><p class="lead">The model gives every layer a score, then a softmax turns the scores into shares of 100%. Give one layer more and every other layer gets less. Tap a bar and watch.</p></div>
+  <div class="bars" id="bars"></div>
+  <div class="row" style="justify-content:space-between"><p class="small" id="note" aria-live="polite"></p><button class="pill" type="button" id="reset">Start again</button></div>
+  <p class="small">An illustration with made-up scores. In the real model these 30 shares are learned.</p>
+</section>
+
+<section class="wrap flow">
+  <h2>How the map gets made</h2>
+  <div class="pipe">
+    <div><b>30</b><h3>layers go in</h3><p>Hydrological and geospatial rasters of the same place, stacked like sheets of tracing paper.</p></div>
+    <div><b>30</b><h3>shares come out</h3><p>Each layer is averaged to one number. Two small linear layers turn those numbers into attention shares.</p></div>
+    <div><b>×</b><h3>layers get weighed</h3><p>Every layer is multiplied by its share. Useful ones stay bright, noisy ones fade.</p></div>
+    <div><b>3</b><h3>channels remain</h3><p>Three convolutions, 30 to 64 to 32 to 3, fuse everything into one image of 2,481 by 3,509 pixels.</p></div>
+  </div>
+</section>
+
+<section class="wrap two fig">
+  <img src="img/flood-model.png" loading="lazy" width="912" height="1057" alt="Diagram of the network: average pooling, channel attention with two linear layers and a softmax, then attention fusion with three convolutions">
+  <div class="txt"><h2>You can ask it why.</h2><p class="lead">The attention shares come out next to the map. So for any prediction you can see which layers the model leaned on.</p><p>For disaster planning that matters as much as the picture. If the model trusts a layer that hydrologists know is unreliable, somebody can catch it.</p></div>
+</section>
+
+</main>
+<a class="next" href="expressivegan.html"><span><i>Next project</i><b>ExpressiveGAN</b><i>X-rays that show where the model looked</i></span><img src="img/tile-expressive.jpg" loading="lazy" alt=""></a>
+<footer class="end"><a href="index.html">All projects</a><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a><a href="https://github.com/ijazzia7">GitHub</a><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></footer>
+<script src="page.js"></script>
+<script>
+{
+
+const $=id=>document.getElementById(id);let sc;
+const start=()=>sc=Array.from({length:30},(_,k)=>.6*Math.sin(k*1.7)+.5*Math.sin(k*.61+2));start();
+$('bars').innerHTML=sc.map((_,k)=>`<button type="button" data-k="${k}" aria-label="Raise layer ${k+1}"><i></i></button>`).join('');
+const col=t=>t>.75?'#f01414':t>.45?'#ff7a00':t>.22?'#8fce00':'#36a300';
+function draw(k){const e=sc.map(Math.exp),s=e.reduce((a,b)=>a+b),p=e.map(v=>v/s),top=Math.max(...p,.12);
+  [...$('bars').children].forEach((b,i)=>{b.firstChild.style.height=p[i]/top*100+'%';b.firstChild.style.background=col(p[i]/top)});
+  $('note').textContent=k===undefined?'Thirty layers share 100% of the attention.':`Layer ${k+1} now has ${(p[k]*100).toFixed(0)}%. The other 29 share the remaining ${100-(p[k]*100).toFixed(0)}%.`}
+$('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=+b.dataset.k;sc[k]=Math.min(5,sc[k]+.7);draw(k)}});
+$('reset').onclick=()=>{start();draw()};draw();
+
+}
+</script>
+</body>
+</html>

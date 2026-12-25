@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WASHNet, Ijaz Ul Haq</title>
+<meta name="description" content="The water, sanitation and hygiene portal of Khyber Pakhtunkhwa, with a public map of every recorded project.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath fill=%22%234b1fb8%22 d=%22M0 0h8v8H0z%22/%3E%3Cpath fill=%22%23ec2a79%22 d=%22M2 2h4v4H2z%22/%3E%3Cpath fill=%22%23ffb021%22 d=%22M3 3h2v2H3z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<style>
+
+body{--ink:#0b3340;--soft:#4c6a73;--line:#c9dadd;--hot:#0a7f8c;--paper:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px clamp(28px,5vw,90px);align-items:end;padding:clamp(4px,1vw,16px) var(--pad) clamp(24px,3vw,44px)}.hero h1{font-size:clamp(2.1rem,5.4vw,6rem)}
+.map{margin:0;background:#e6e8e7;border-block:1.5px solid var(--ink)}.map img{width:100%;height:auto}
+.dots{background:#0b3340;color:#fff;--soft:#a9c6cd;--ink:#fff;--paper:#0b3340;--hot:#7fe0d0}
+.field{margin:clamp(26px,3.4vw,48px) calc(var(--pad)*-1) 14px;height:clamp(300px,34vw,480px)}.field canvas{width:100%;height:100%}
+.key{margin-bottom:16px}.key .pill i{width:12px;height:12px;border-radius:50%;margin-right:8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,64px)}.cols div{display:grid;gap:8px;align-content:start}
+.job{background:#e5f3f1}
+@media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="index.html">Ijaz Ul Haq</a>
+  <nav aria-label="Main"><a href="index.html#research">Research</a><a href="index.html#products">Products</a><a href="hobbies.html">Hobbies</a><a href="cv.html">CV</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <div class="txt"><img src="img/logo-washnet.png" width="64" height="75" alt="WASHNet logo"><h1>A province’s water and sanitation work, on one map</h1></div>
+  <div class="txt"><p class="lead">Khyber Pakhtunkhwa has 41 million people. WASHNet is its government portal for water, sanitation and hygiene. I develop and manage it, and I built its map.</p><div class="row"><a class="btn" href="https://washnet.pndkp.gov.pk/">Visit WASHNet</a></div></div>
+</section>
+<figure class="map"><img src="img/washnet.jpg" width="1800" height="973" alt="The WASHNet map with thousands of coloured dots, a search bar, filters, an overview panel and a legend"></figure>
+
+<section class="wrap dots">
+  <div class="head"><h2>Each dot is one project.</h2><p class="lead">Partners have recorded 9,314 of them across all 35 districts. The map shows which ones work and which ones don’t.</p></div>
+  <div class="field" id="field" role="img" aria-label="9,314 dots, coloured by status. 7,821 functional, 1,248 not functional, 178 planned, 38 ongoing, 22 completed, 7 not reported"><canvas id="cv"></canvas></div>
+  <div class="row key" id="key"></div>
+  <p class="small">Figures as shown on the map above. Every dot here is one recorded project. Tap a status to pick it out.</p>
+</section>
+
+<section class="wrap cols">
+  <div><h3>Find things</h3><p>Search by project, district or partner. Filter by sector, type, year and status, and download the data.</p></div>
+  <div><h3>Read it at any zoom</h3><p>Look at the province as shaded districts, or switch to single dots. A short guide explains how to read the map.</p></div>
+  <div><h3>Admit the gaps</h3><p>The map says when a location is approximate, when a status wasn’t reported, and that partners’ figures can overlap.</p></div>
+</section>
+
+<section class="wrap two top0 job">
+  <h2>The rest of the job</h2>
+  <div class="txt"><p class="lead">I’m a Data Management Officer with UNICEF and the Planning &amp; Development Department, Khyber Pakhtunkhwa. The portal is the visible part.</p><p>I also design and prepare its monthly newsletter, map where partners work, help run workshops with parliamentarians and development partners, and keep the two organisations in step on water and sanitation.</p><p class="small">Built with WordPress, PHP and Leaflet.</p></div>
+</section>
+
+</main>
+<a class="next" href="aaf.html"><span><i>Next project</i><b>Anatomical Attention Fidelity</b><i>My paper on checking generated X-rays</i></span><img src="img/hero-aaf.jpg" loading="lazy" alt=""></a>
+<footer class="end"><a href="index.html">All projects</a><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a><a href="https://github.com/ijazzia7">GitHub</a><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></footer>
+<script src="page.js"></script>
+<script>
+{
+
+/* one dot for each recorded project, with the counts shown on the public map */
+const $=id=>document.getElementById(id),D=[['Functional',7821,'#5aa9ff'],['Not functional',1248,'#ff8a3d'],['Planned',178,'#ffd84d'],['Ongoing',38,'#c98bff'],['Completed',22,'#6ff0a8'],['Not reported',7,'#ffffff']];
+const cv=$('cv'),cx=cv.getContext('2d'),N=D.reduce((a,d)=>a+d[1],0);let only=-1;
+$('key').innerHTML=D.map((d,i)=>`<button class="pill" type="button" aria-pressed="false" data-i="${i}"><i style="background:${d[2]}"></i>${d[0]} ${d[1].toLocaleString('en')}</button>`).join('');
+function draw(){const s=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*s;cv.height=H*s;cx.setTransform(s,0,0,s,0,0);
+  const c=Math.sqrt(W*H/N)*.985,cols=Math.floor(W/c),px=(W-cols*c)/2;let k=0;
+  D.forEach((d,i)=>{cx.fillStyle=d[2];cx.globalAlpha=only<0||only===i?1:.13;cx.beginPath();for(let n=0;n<d[1];n++,k++){const row=k%Math.ceil(N/cols),col=k/Math.ceil(N/cols)|0,x=px+col*c+c/2,y=row*c+c/2,r=c*(only===i?.46:.33);cx.moveTo(x+r,y);cx.arc(x,y,r,0,7)}cx.fill()})}
+$('key').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;only=only===i?-1:i;[...$('key').children].forEach((x,k)=>x.setAttribute('aria-pressed',k===only));draw()});
+const ro=new ResizeObserver(draw);ro.observe(cv);
+
+}
+</script>
+</body>
+</html>

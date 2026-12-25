@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drawlore, Ijaz Ul Haq</title>
+<meta name="description" content="Drawlore turns one line into a narrated doodle video that draws itself.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath fill=%22%234b1fb8%22 d=%22M0 0h8v8H0z%22/%3E%3Cpath fill=%22%23ec2a79%22 d=%22M2 2h4v4H2z%22/%3E%3Cpath fill=%22%23ffb021%22 d=%22M3 3h2v2H3z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<style>
+
+body{--paper:#fdfdfb;--ink:#1d2333;--soft:#5b6172;--line:#dcdcd3;--hot:#b86f00;--track:#f3a41c}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px clamp(28px,4vw,72px);padding:clamp(8px,2vw,28px) var(--pad) clamp(36px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,6.4rem)}.lg{border-radius:20px}
+.stage{display:grid;gap:4px;justify-self:center;width:min(100%,520px)}
+.stage video{width:100%;aspect-ratio:4/5;border:2px solid var(--ink)}
+.stage label{margin-top:12px;font-weight:600}
+.story{background:#fff3d9}.story .lead{margin-top:16px}
+.story ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,16px);margin:clamp(24px,3vw,44px) 0 0;padding:0;list-style:none}
+.story img{width:100%;height:auto}
+.lang{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);background:#1d2333;color:#fff;align-items:center}
+.lang video{width:100%;aspect-ratio:4/5;max-height:860px;object-fit:cover;background:#fdfdfb}.lang .txt{padding:clamp(32px,5vw,90px) var(--pad)}
+@media(max-width:860px){.hero,.lang{grid-template-columns:minmax(0,1fr)}.story ol{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(62vw,260px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-left:var(--pad)}.story li{scroll-snap-align:start}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="index.html">Ijaz Ul Haq</a>
+  <nav aria-label="Main"><a href="index.html#research">Research</a><a href="index.html#products">Products</a><a href="hobbies.html">Hobbies</a><a href="cv.html">CV</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <div class="txt">
+    <img src="img/logo-drawlore.png" width="76" height="76" alt="Drawlore logo" class="lg">
+    <h1>One line in. A film that draws itself.</h1>
+    <p class="lead">Drawlore makes narrated doodle videos for teachers and awareness campaigns. I founded it in August 2026 and built all of it.</p>
+    <div class="row"><a class="btn" href="https://drawlore.com/">Try drawlore.com</a></div>
+  </div>
+  <div class="stage">
+    <video id="film" muted playsinline preload="auto" poster="img/drawlore-umbrellas.jpg" src="img/drawlore-umbrellas.mp4" aria-label="A doodle film about a man who sells umbrellas where it never rains"></video>
+    <label for="pen">Drag to move the pen</label>
+    <input type="range" id="pen" min="0" max="1000" value="0">
+    <div class="row"><button class="pill" type="button" id="play">Play with sound</button></div>
+  </div>
+</section>
+
+<section class="wrap story">
+  <h2>Umbrellas Without Rain</h2>
+  <p class="lead">A complete story in 34 seconds. Every line you see was drawn stroke by stroke by the engine, in time with the narrator.</p>
+  <ol>
+    <li><img src="img/story-1.jpg" loading="lazy" width="480" height="600" alt="A man with an umbrella beside the words Umbrellas and No rain"></li>
+    <li><img src="img/story-2.jpg" loading="lazy" width="480" height="600" alt="The man beside his umbrella shop"></li>
+    <li><img src="img/story-3.jpg" loading="lazy" width="480" height="600" alt="The man notices people hiding from the sun"></li>
+    <li><img src="img/story-4.jpg" loading="lazy" width="480" height="600" alt="He holds an umbrella over a customer"></li>
+    <li><img src="img/story-5.jpg" loading="lazy" width="480" height="600" alt="She asks: do you sell those?"></li>
+    <li><img src="img/story-6.jpg" loading="lazy" width="480" height="600" alt="An umbrella circled in orange under the sun, titled What it was for"></li>
+  </ol>
+</section>
+
+<section class="wrap two top0 make">
+  <div class="txt"><h2>From a sentence to a film</h2><p class="lead">It used to take a writer, an illustrator, a narrator and an editor. I turned those jobs into one pipeline.</p></div>
+  <ol class="steps">
+    <li><h3>Plan</h3><p>A language model splits the idea into scenes: who is in it, what moves, and where the camera goes.</p></li>
+    <li><h3>Check</h3><p>You see a storyboard first. Change any scene or line before a second of video is made.</p></li>
+    <li><h3>Draw</h3><p>Each scene pulls from a library of more than 3,260 drawings. If something’s missing, Drawlore draws it in the same hand.</p></li>
+    <li><h3>Speak</h3><p>A narrator reads the script in one of 12 languages, or you record your own voice. Captions follow every word.</p></li>
+    <li><h3>Render</h3><p>Strokes, camera, voice and captions come together in a video that’s ready to post.</p></li>
+  </ol>
+</section>
+
+<section class="lang">
+  <video data-loop muted loop playsinline preload="metadata" poster="img/drawlore-languages.jpg" src="img/drawlore-languages.mp4" aria-label="A doodle film narrated in Urdu, Arabic, Spanish and German"></video>
+  <div class="txt"><h2>It speaks Urdu too.</h2><p class="lead">Drawlore narrates in 12 languages and handles scripts that run right to left. This film moves through Urdu, Arabic, Spanish and German.</p></div>
+</section>
+
+<section class="wrap two top0">
+  <h2>What I built</h2>
+  <div class="txt"><p class="lead">The product idea, the website, the servers, the AI pipeline, the drawing and rendering engine, accounts, credits, billing and deployment.</p><p>It’s made for teachers, schools, NGOs and public health teams.</p></div>
+</section>
+
+</main>
+<a class="next" href="comiker.html"><span><i>Next project</i><b>Comiker</b><i>One photo and one sentence become a comic</i></span><img src="img/comic-1.webp" loading="lazy" alt=""></a>
+<footer class="end"><a href="index.html">All projects</a><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a><a href="https://github.com/ijazzia7">GitHub</a><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></footer>
+<script src="page.js"></script>
+<script>
+{
+
+/* the pen: dragging the slider moves through the film, so the drawing draws itself under your finger */
+const $=id=>document.getElementById(id),film=$('film'),pen=$('pen'),play=$('play');let want=null,mine=false;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* some servers can't jump inside a film, so load the whole file first */
+fetch(film.getAttribute('src')).then(r=>r.blob()).then(b=>{const on=!film.paused,at=film.currentTime;film.src=URL.createObjectURL(b);film.addEventListener('loadedmetadata',()=>{film.currentTime=at;seek();if(on)film.play().catch(()=>{})},{once:true})}).catch(()=>{});
+const seek=()=>{if(want!==null&&!film.seeking&&film.duration){film.currentTime=want;want=null}};
+film.addEventListener('seeked',seek);
+pen.addEventListener('input',()=>{mine=true;film.pause();want=pen.value/1000*(film.duration-.1);seek()});
+film.addEventListener('timeupdate',()=>{if(!film.paused)pen.value=film.currentTime/film.duration*1000});
+const say=()=>play.textContent=film.paused?(mine||film.muted?'Play with sound':'Play'):film.muted?'Play with sound':'Pause';
+play.onclick=()=>{mine=true;if(!film.paused&&!film.muted){film.pause();return}if(film.muted){film.muted=false;film.currentTime=0}film.play().catch(()=>{})};
+for(const e of['play','pause','volumechange'])film.addEventListener(e,say);
+new IntersectionObserver(es=>{if(!es[0].isIntersecting)film.pause();else if(!mine&&!calm)film.play().catch(()=>{})},{threshold:.3}).observe(film);
+film.addEventListener('ended',()=>{if(film.muted&&!mine){film.currentTime=0;film.play().catch(()=>{})}});
+
+}
+</script>
+</body>
+</html>

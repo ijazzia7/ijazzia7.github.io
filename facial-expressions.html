@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reading facial expressions, Ijaz Ul Haq</title>
+<meta name="description" content="Three networks, three ways of training, and a result that surprised me.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath fill=%22%234b1fb8%22 d=%22M0 0h8v8H0z%22/%3E%3Cpath fill=%22%23ec2a79%22 d=%22M2 2h4v4H2z%22/%3E%3Cpath fill=%22%23ffb021%22 d=%22M3 3h2v2H3z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<style>
+
+body{--hot:#ec2a79}
+.band{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.band li{position:relative;aspect-ratio:1/1.32;display:grid;place-items:center;border-block:1.5px solid #0c0d10}.band svg{width:86%;overflow:visible}.band path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.band .e{transition:transform .12s linear}.band span{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:650;font-size:clamp(13px,1.2vw,17px)}
+.say{padding:clamp(24px,3vw,46px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(28px,5vw,90px);align-items:end}
+.pick{margin-bottom:clamp(20px,3vw,40px)}
+.chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(20px,4vw,64px);margin-bottom:22px}
+.chart h3{margin-bottom:14px}.b{display:grid;gap:3px;margin-bottom:12px;font-size:15.5px}.b div{height:44px;background:#eceef1;position:relative}.b i{position:absolute;inset:0 auto 0 0;background:#b9bec7;transition:width .55s cubic-bezier(.2,.8,.2,1)}.b.win i{background:var(--heat)}
+.b u{position:absolute;left:12px;top:50%;translate:0 -50%;text-decoration:none;font-weight:800;font-size:19px;font-stretch:115%}.b.win u{color:#fff}
+.curve{background:#ffb021;--soft:#3d2a04;--track:#0c0d10;--paper:#ffb021}
+#cv{width:100%;height:clamp(260px,32vw,440px);margin-top:clamp(20px,3vw,40px);overflow:visible}#cv text{font-size:15px;font-weight:600}
+.gap{margin-top:8px;align-items:end}#gap{display:block;font-weight:850;font-stretch:125%;font-size:clamp(3rem,8vw,8rem);line-height:1.12;letter-spacing:-.05em}.gap .small{font-size:18px;color:#0c0d10}
+@media(max-width:860px){.say,.chart{grid-template-columns:minmax(0,1fr)}.band{grid-template-columns:repeat(4,minmax(0,1fr))}.band li{aspect-ratio:1}.band li:first-child{grid-column:span 2;aspect-ratio:2}.band li:first-child svg{width:43%}.band span{bottom:4px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="index.html">Ijaz Ul Haq</a>
+  <nav aria-label="Main"><a href="index.html#research">Research</a><a href="index.html#products">Products</a><a href="hobbies.html">Hobbies</a><a href="cv.html">CV</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <ul class="band" id="band"><li style="background:#ffb021;color:#0c0d10"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 42q7-9 14 0M58 42q7-9 14 0M26 58q24 34 48 0z"/><path class="e" d=""/></svg><span>Happy</span></li><li style="background:#ec2a79;color:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 22q9-7 18 0M56 22q9-7 18 0M50 58a10 13 0 1 0 .1 0z"/><path class="e" d="M35 34v12M65 34v12"/></svg><span>Surprise</span></li><li style="background:#4b1fb8;color:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 28l20 10M76 28l-20 10M30 74q20-14 40 0"/><path class="e" d="M35 46v6M65 46v6"/></svg><span>Anger</span></li><li style="background:#0c0d10;color:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 34q9-6 17-9M74 34q-9-6-17-9M32 76q18-16 36 0"/><path class="e" d="M35 44v7M65 44v7"/></svg><span>Sadness</span></li><li style="background:#fff;color:#0c0d10"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M25 32q8-9 18-9M75 32q-8-9-18-9M28 70l9-8 9 8 9-8 9 8 9-8"/><path class="e" d="M35 38v10M65 38v10"/></svg><span>Fear</span></li><li style="background:#ffb021;color:#0c0d10"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 32h18M56 32h18M30 70q10-12 20-3t20-5"/><path class="e" d="M35 41v5M65 41v5"/></svg><span>Disgust</span></li><li style="background:#ec2a79;color:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M32 68h36"/><path class="e" d="M35 38v9M65 38v9"/></svg><span>Neutral</span></li></ul>
+  <div class="say"><h1>Nine models tried to read these faces</h1><p class="lead">I took three well-known networks, trained each one three ways, and put all nine through the same evaluation. On accuracy, the ones I trained least did best.</p></div>
+</section>
+
+<section class="wrap res">
+  <div class="row pick" id="metric"></div>
+  <div class="chart" id="chart"></div>
+  <p class="small">Values read from my result charts. The three setups also learned from different datasets, so this compares whole recipes, not training style alone.</p>
+</section>
+
+<section class="wrap two top0">
+  <h2>Three ways to train the same network</h2>
+  <ol class="steps">
+    <li><h3>Light touch</h3><p>Keep everything the network learned from ImageNet. Train only the last layer.</p></li>
+    <li><h3>Full, on FER2013</h3><p>Let every weight move, on a dataset of tiny grey faces, 48 by 48 pixels.</p></li>
+    <li><h3>Full, on AffectNet</h3><p>Let every weight move, on the largest set. Its labels came in YOLO format and had an extra class, contempt, so I wrote a loader to convert and filter it.</p></li>
+  </ol>
+</section>
+
+<section class="wrap curve">
+  <div class="head"><h2>What memorising looks like</h2><p class="lead">This is one fully trained FER2013 run. Drag through the ten passes over the data. The model gets steadily better at faces it has seen, and stops improving on faces it hasn’t.</p></div>
+  <svg id="cv" role="img" aria-label="Training accuracy climbs from 55 to 90 percent while validation accuracy levels off near 66 percent"></svg>
+  <input type="range" id="ep" min="1" max="10" value="10" aria-label="Pass over the data">
+  <div class="two gap"><div><output id="gap"></output><p>between faces it has seen and faces it hasn’t</p></div><p class="small" id="gapText"></p></div>
+</section>
+
+<section class="wrap two top0">
+  <h2>What I took from it</h2>
+  <div class="txt"><p class="lead">A big network on small, simple pictures will learn the pictures instead of the pattern. Freezing most of it was the cheapest fix and gave the best accuracy.</p><p>ResNet-50 shows it most clearly. Its accuracy went from about 0.58 with a light touch to about 0.37 after full training on FER2013. EfficientNet-B0 hardly moved.</p><p>I scored them on more than accuracy: precision, recall, F1, ROC curves, confusion matrices and calibration, which asks whether a model that says “90% sure” is right 90% of the time.</p><a class="go" href="https://github.com/ijazzia7/Benchmarking-Modern-CNN-Architectures-for-Multi-Dataset-Facial-Expression-Recognition">Code on GitHub</a></div>
+</section>
+
+</main>
+<a class="next" href="logos.html"><span><i>Next project</i><b>Colouring logos</b><i>A GAN that paints an outline</i></span><img src="img/tile-logos-colour.jpg" loading="lazy" alt=""></a>
+<footer class="end"><a href="index.html">All projects</a><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a><a href="https://github.com/ijazzia7">GitHub</a><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></footer>
+<script src="page.js"></script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+/* the eyes follow you */
+const eyes=[...document.querySelectorAll('.band .e')];
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('pointermove',e=>eyes.forEach(y=>{const r=y.ownerSVGElement.getBoundingClientRect();if(r.bottom<0)return;const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.4),d=Math.hypot(dx,dy)||1,k=Math.min(6,d/40);y.style.transform=`translate(${dx/d*k}px,${dy/d*k*.8}px)`}),{passive:true});
+
+const NET=['ResNet-50','EfficientNet-B0','MobileNet-V3'],HOW=['Light touch','Full, on FER2013','Full, on AffectNet'];
+const M={Accuracy:[[.58,.37,.45],[.57,.56,.41],[.57,.50,.42]],F1:[[.57,.36,.49],[.56,.55,.44],[.56,.51,.44]],Precision:[[.57,.38,.65],[.55,.60,.67],[.55,.60,.66]]};
+$('metric').innerHTML=Object.keys(M).map(k=>`<button class="pill" type="button" data-m="${k}">${k}</button>`).join('');
+$('chart').innerHTML=NET.map(n=>`<div><h3>${n}</h3>${HOW.map(h=>`<div class="b"><span>${h}</span><div><i></i><u></u></div></div>`).join('')}</div>`).join('');
+function show(m){[...$('metric').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  [...$('chart').children].forEach((g,i)=>[...g.querySelectorAll('.b')].forEach((b,j)=>{const v=M[m][i][j];b.classList.toggle('win',v===Math.max(...M[m][i]));b.querySelector('i').style.width=v/.7*100+'%';b.querySelector('u').textContent=v.toFixed(2)}))}
+$('metric').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.m)});show('Accuracy');
+
+const tr=[54.5,64,68,72,75,79.5,83,86,88,90],va=[62,64,66,66,67,67.5,67,67,66,66],cv=$('cv');
+function curve(){const w=cv.clientWidth,h=cv.clientHeight,n=+$('ep').value,x=k=>8+k/9*(w-16),y=v=>h-14-(v-50)/44*(h-44);
+  cv.setAttribute('viewBox',`0 0 ${w} ${h}`);const pts=a=>a.slice(0,n).map((v,k)=>x(k)+','+y(v)).join(' ');
+  cv.innerHTML=`<polygon points="${pts(tr)} ${va.slice(0,n).map((v,k)=>x(k)+','+y(v)).reverse().join(' ')}" fill="#ec2a79" opacity=".9"/><polyline points="${pts(tr)}" fill="none" stroke="#0c0d10" stroke-width="5" stroke-linejoin="round"/><polyline points="${pts(va)}" fill="none" stroke="#4b1fb8" stroke-width="5" stroke-linejoin="round"/>`+
+  [[tr,'Seen before','#0c0d10',-16],[va,'Never seen','#4b1fb8',28]].map(([a,t,c,d])=>`<circle cx="${x(n-1)}" cy="${y(a[n-1])}" r="9" fill="${c}"/><text x="${Math.min(w-4,Math.max(4,x(n-1)))}" y="${y(a[n-1])+d}" text-anchor="${n>5?'end':'start'}" fill="${c}">${t}, about ${Math.round(a[n-1])}%</text>`).join('');
+  const g=Math.round(tr[n-1]-va[n-1]);$('gap').textContent=Math.abs(g)+' points';
+  $('ep').setAttribute('aria-valuetext','Pass '+n);
+  $('gapText').textContent=n<3?'Early on there’s nothing to worry about. It does as well on new faces as on old ones.':n<6?'The lines have started to part. This is a good place to stop.':'It’s now learning the training photos by heart. More training only makes this worse.'}
+$('ep').addEventListener('input',curve);const ro=new ResizeObserver(curve);ro.observe(cv);
+
+}
+</script>
+</body>
+</html>

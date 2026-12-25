@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExpressiveGAN, Ijaz Ul Haq</title>
+<meta name="description" content="A GAN for chest X-rays whose discriminator also shows where it looked.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath fill=%22%234b1fb8%22 d=%22M0 0h8v8H0z%22/%3E%3Cpath fill=%22%23ec2a79%22 d=%22M2 2h4v4H2z%22/%3E%3Cpath fill=%22%23ffb021%22 d=%22M3 3h2v2H3z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<style>
+
+body{--paper:#07080a;--ink:#f2f4f7;--soft:#a5acb8;--line:#2a2e36;--hot:#49d6ff}
+.btn:hover{color:#07080a;background:#49d6ff;border-color:#49d6ff}
+.say{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px clamp(28px,5vw,90px);align-items:end;padding:clamp(6px,1.4vw,20px) var(--pad) clamp(22px,3vw,40px)}
+#score{font-weight:700;font-size:18px}
+.quiz{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.quiz button{position:relative;padding:0;border:0;background:#000;aspect-ratio:1/1.12;cursor:pointer;overflow:hidden;color:#fff;font:700 clamp(13px,1.1vw,17px)/1.2 "Mona Sans",system-ui,sans-serif}
+.quiz img{width:100%;height:100%;object-fit:cover}
+.quiz button[aria-pressed=true]{box-shadow:inset 0 0 0 6px #49d6ff}.quiz button[aria-pressed=true] img{opacity:.8}
+.quiz span{position:absolute;inset:auto 0 0 0;padding:10px;background:#07080a;transform:translateY(101%);transition:transform .4s}.quiz.done span{transform:none}.quiz .ok span{background:#49d6ff;color:#07080a}
+.idea{background:#e9eef2;color:#0c0d10;--line:#bcc6cf;--ink:#0c0d10}.idea h2{margin-bottom:clamp(22px,3vw,44px)}
+#cam{width:100%;max-width:560px;height:auto;aspect-ratio:1;justify-self:center}.why{font-size:19px;min-height:3.2em}
+.now{border-top:1px solid var(--line)}
+@media(max-width:860px){.say{grid-template-columns:minmax(0,1fr)}.quiz{grid-template-columns:repeat(4,minmax(0,1fr))}.quiz button{aspect-ratio:1}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="index.html">Ijaz Ul Haq</a>
+  <nav aria-label="Main"><a href="index.html#research">Research</a><a href="index.html#products">Products</a><a href="hobbies.html">Hobbies</a><a href="cv.html">CV</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <div class="say"><h1>Which of these X-rays are real?</h1><div class="txt"><p class="lead">Four came from patients. Four were made by my first generator. Tap the ones you think are real.</p><div class="row"><button class="btn" type="button" id="check">Check my answers</button><span id="score" aria-live="polite"></span></div></div></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section class="wrap two top0">
+  <h2>The fakes were a start, not a success.</h2>
+  <div class="txt"><p class="lead">You probably did well. The generated ones have smudged ribs and a haze where the heart should be. That first model, a DCGAN, ran for 600 epochs at 128 by 128 pixels.</p><p>It had learned what an X-ray looks like. It hadn’t learned what a doctor looks at. ExpressiveGAN is my attempt to teach it that.</p></div>
+</section>
+
+<section class="wrap idea">
+  <h2>Give the generator a teacher who knows medicine</h2>
+  <ol class="steps">
+    <li><h3>A teacher</h3><p>A DenseNet trained on real chest X-rays, frozen. For every image it draws 18 heatmaps, one for each condition it knows.</p></li>
+    <li><h3>A generator</h3><p>Turns random noise into an X-ray, and produces its own attention map at each of seven layers on the way.</p></li>
+    <li><h3>A discriminator that explains itself</h3><p>It says real or fake, and it hands back a heatmap of what it was looking at when it decided.</p></li>
+    <li><h3>One rule</h3><p>The heatmaps should agree with the teacher’s. A fake shouldn’t just fool the critic. It should put the evidence where a medical network expects it.</p></li>
+  </ol>
+</section>
+
+<section class="wrap merge">
+  <div class="two"><div class="txt"><h2>Eighteen opinions, one map</h2><p class="lead">The teacher has 18 heatmaps and the generator needs one target. I wrote four ways to merge them.</p><div class="row" id="ways"></div><p id="why" class="why" aria-live="polite"></p><p class="small">An illustration with made-up heatmaps. The four rules are the ones in my code.</p></div>
+  <canvas id="cam" width="448" height="448" role="img" aria-label="A merged heatmap"></canvas></div>
+</section>
+
+<section class="wrap two top0 now">
+  <h2>Where it stands</h2>
+  <div class="txt"><p class="lead">It’s ongoing research. The architecture and the teacher are written, and the public training script currently runs on the real-or-fake loss alone, with the heatmap losses switched off.</p><p>There’s a harder question behind it: how would you know if the heatmaps helped? The usual score ignores where things are. <a href="aaf.html">My paper</a> is about exactly that.</p><a class="go" href="https://github.com/ijazzia7/ExpressiveGANs-a-novel-architecture-for-disease-attentive-xray-generation">Code on GitHub</a></div>
+</section>
+
+</main>
+<a class="next" href="ship-routes.html"><span><i>Next project</i><b>LSTM ship route prediction</b><i>Where will this ship be in a minute?</i></span><img src="img/hero-ship.jpg" loading="lazy" alt=""></a>
+<footer class="end"><a href="index.html">All projects</a><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a><a href="https://github.com/ijazzia7">GitHub</a><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></footer>
+<script src="page.js"></script>
+<script>
+{
+
+const $=id=>document.getElementById(id),q=$('quiz');
+const T=['real-1','fake-1','fake-4','real-3','fake-3','real-6','real-4','fake-5'];
+q.innerHTML=T.map((t,i)=>`<button type="button" aria-pressed="false" data-r="${+t.startsWith('real')}"><img src="img/xr-${t}.jpg" alt="Chest X-ray ${i+1}"><span></span></button>`).join('');
+let done=false;
+q.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!done)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+$('check').onclick=()=>{
+  if(done){done=false;q.classList.remove('done');[...q.children].forEach(b=>{b.setAttribute('aria-pressed','false');b.className=''});$('score').textContent='';$('check').textContent='Check my answers';return}
+  if(![...q.children].some(b=>b.getAttribute('aria-pressed')==='true')){$('score').textContent='Tap at least one first.';return}
+  let n=0;[...q.children].forEach(b=>{const r=b.dataset.r==='1',ok=(b.getAttribute('aria-pressed')==='true')===r;n+=ok;b.className=ok?'ok':'';b.lastChild.textContent=r?'Real':'Generated'});
+  done=true;q.classList.add('done');$('score').textContent=`${n} of 8 right`;$('check').textContent='Try again'};
+
+/* merging heatmaps, the same four rules as in the repository */
+const N=56,C=18,rnd=(s=>()=>(s=Math.imul(s^s>>>15,s|1),s^=s+Math.imul(s^s>>>7,s|61),((s^s>>>14)>>>0)/4294967296))(11);
+const maps=[],log=[];
+for(let c=0;c<C;c++){const f=new Float32Array(N*N),x=.2+rnd()*.6,y=.18+rnd()*.62,r=.08+rnd()*.12;for(let j=0;j<N;j++)for(let i=0;i<N;i++)f[j*N+i]=Math.exp(-(((i/N-x)**2+(j/N-y)**2)/(2*r*r)));maps.push(f);log.push(c<3?2+rnd():-2+rnd()*1.6)}
+const sig=v=>1/(1+Math.exp(-v)),order=[...log.keys()].sort((a,b)=>log[b]-log[a]);
+const WAYS=[['Strongest wins','Take the highest value at every pixel. Nothing is missed, so the map lights up almost everywhere.',k=>Math.max(...maps.map(m=>m[k]))],
+['Plain average','Every condition counts the same. The conditions that aren’t there water down the ones that are.',k=>maps.reduce((a,m)=>a+m[k],0)/C],
+['Weighted by confidence','Each condition counts as much as the teacher believes in it.',k=>{let a=0,w=0;maps.forEach((m,c)=>{const s=sig(log[c]);a+=m[k]*s;w+=s});return a/w}],
+['Top three','Keep the three most likely conditions and average those. It’s the default in my teacher, because it stays focused.',k=>order.slice(0,3).reduce((a,c)=>a+maps[c][k],0)/3]];
+$('ways').innerHTML=WAYS.map((w,i)=>`<button class="pill" type="button" data-i="${i}">${w[0]}</button>`).join('');
+const cv=$('cam'),cx=cv.getContext('2d'),im=cx.createImageData(N,N),small=document.createElement('canvas');small.width=small.height=N;
+const base=new Image;base.src='img/xr-real-4.jpg';
+const jet=v=>[Math.min(1,Math.max(0,1.5-Math.abs(4*v-3))),Math.min(1,Math.max(0,1.5-Math.abs(4*v-2))),Math.min(1,Math.max(0,1.5-Math.abs(4*v-1)))];
+let cur=new Float32Array(N*N),goal,raf=0;
+function paint(){for(let k=0;k<N*N;k++){const c=jet(cur[k]);im.data.set([c[0]*255,c[1]*255,c[2]*255,255],k*4)}small.getContext('2d').putImageData(im,0,0);
+  cx.globalAlpha=1;cx.filter='none';if(base.naturalWidth)cx.drawImage(base,0,0,448,448);else{cx.fillStyle='#222';cx.fillRect(0,0,448,448)}cx.globalAlpha=.5;cx.imageSmoothingEnabled=true;cx.drawImage(small,0,0,448,448)}
+function pick(i){[...$('ways').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('why').textContent=WAYS[i][1];
+  const g=Float32Array.from({length:N*N},(_,k)=>WAYS[i][2](k)),lo=Math.min(...g),hi=Math.max(...g);goal=g.map(v=>(v-lo)/(hi-lo));
+  cancelAnimationFrame(raf);let n=0;const go=()=>{for(let k=0;k<N*N;k++)cur[k]+=(goal[k]-cur[k])*.18;paint();if(++n<36)raf=requestAnimationFrame(go)};go()}
+$('ways').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});base.onload=paint;pick(3);
+
+}
+</script>
+</body>
+</html>

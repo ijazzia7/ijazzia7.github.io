@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colouring logos, Ijaz Ul Haq</title>
+<meta name="description" content="A pix2pix GAN that takes the outline of a logo and paints it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Cpath fill=%22%234b1fb8%22 d=%22M0 0h8v8H0z%22/%3E%3Cpath fill=%22%23ec2a79%22 d=%22M2 2h4v4H2z%22/%3E%3Cpath fill=%22%23ffb021%22 d=%22M3 3h2v2H3z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<style>
+
+body{--ink:#0d2b66;--soft:#4d6187;--line:#cbd6ea;--hot:#d97a00}
+.say{padding:clamp(4px,1vw,16px) var(--pad) clamp(18px,2.4vw,34px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px clamp(28px,5vw,90px);align-items:end}
+.wipe{position:relative;overflow:hidden;aspect-ratio:1200/500;border-block:2px solid var(--ink)}.wipe img{position:absolute;inset:0;width:100%;height:auto}
+#over{clip-path:inset(0 0 0 var(--x,50%))}#bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#f5a623;pointer-events:none}#bar::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:#f5a623;border:4px solid #fff}
+.wipe input{position:absolute;inset:0;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}.wipe:focus-within #bar{background:#0d2b66}.cap{padding:12px var(--pad) 22px;max-width:none}
+.tool{background:#f5a623;--soft:#3f2a00;--hot:#0d2b66;--paper:#f5a623}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,44px);margin-top:clamp(26px,3.4vw,50px);align-items:center}.pair figure{margin:0}.pair canvas{width:100%;height:auto;background:#fff}.pair figcaption{margin-top:10px;font-weight:600}
+#up{position:absolute;opacity:0;width:1px;height:1px}#up:focus-visible+*{outline:none}label.btn:has(+#up:focus-visible){outline:3px solid #0d2b66;outline-offset:4px}
+.num{display:grid;grid-template-columns:2.1fr 1fr 1fr;gap:20px clamp(20px,4vw,64px)}.num b{display:block;font-weight:850;font-stretch:125%;font-size:clamp(3.4rem,10vw,10rem);line-height:.9;letter-spacing:-.055em}.num p{margin-top:10px;max-width:24ch}
+video{width:100%;aspect-ratio:804/444;border:2px solid var(--ink)}.two+.two{border-top:1px solid var(--line)}.num+.two{padding-top:0}
+@media(max-width:860px){.say,.num{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair .txt{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="index.html">Ijaz Ul Haq</a>
+  <nav aria-label="Main"><a href="index.html#research">Research</a><a href="index.html#products">Products</a><a href="hobbies.html">Hobbies</a><a href="cv.html">CV</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <div class="say"><h1>Draw the outline. It paints the logo.</h1><p class="lead">I had this idea while making a presentation in Canva. Could a network take a bare outline and colour it the way a designer might? Drag across to find out.</p></div>
+  <div class="wipe" id="wipe"><img src="img/tile-logos-outline.jpg" alt="Ten logo outlines: what the network is given"><img src="img/tile-logos-colour.jpg" alt="The same ten logos painted by the network" id="over"><i id="bar"></i><input type="range" id="w" min="0" max="100" value="50" aria-label="Reveal the painted logos"></div>
+  <p class="cap small">Real outputs. Left of the line is all the network sees. Right of it is what it painted.</p>
+</section>
+
+<section class="wrap tool">
+  <div class="head"><h2>Make your own training pair</h2><p class="lead">The network learns from pairs: an outline and its logo. My pipeline makes the outline automatically. This is the same recipe, running in your browser.</p></div>
+  <div class="pair">
+    <figure><canvas id="src" width="300" height="300" role="img" aria-label="The picture you chose"></canvas><figcaption>What goes in</figcaption></figure>
+    <figure><canvas id="out" width="300" height="300" role="img" aria-label="Its outline"></canvas><figcaption>What the network sees</figcaption></figure>
+    <div class="txt"><div class="row" id="sam"></div><label class="btn" for="up">Use your own picture</label><input type="file" id="up" accept="image/*"><p>First the picture turns grey. Then two small filters look for sudden changes, one across and one down. Combine them, invert the result and you have a pencil outline.</p><p class="small">Your picture stays on your device.</p></div>
+  </div>
+</section>
+
+<section class="wrap num">
+  <div><b>28,000</b><p>logos and vector images collected by my own scraper</p></div><div><b>100</b><p>passes over the data</p></div><div><b>22</b><p>hours on one P100 GPU</p></div>
+</section>
+
+<section class="wrap two">
+  <div class="txt"><h2>Two networks, arguing</h2><p class="lead">A U-Net paints. A second network looks at the outline and the painting together, patch by patch, and says whether it believes them.</p><p>The painter is also graded on how close it gets to the real logo, and that grade counts 200 times more than fooling the critic.</p><a class="go" href="https://github.com/ijazzia7/pix2pix-GAN-for-logo-colorization">Code on GitHub</a></div>
+  <video data-loop muted loop playsinline preload="metadata" poster="img/logo-app.jpg" src="img/logo-app.mp4" aria-label="Screen recording of the demo app: drawing a shape and getting a coloured logo back"></video>
+</section>
+
+<section class="wrap two top0 lim">
+  <h2>It can’t read your mind, or your brand book.</h2>
+  <div class="txt"><p class="lead">An outline doesn’t say what colour the real logo was, so the network can only guess what’s likely. That’s why it leans on blue and orange.</p><p>I also built a small app around it with a pencil, shapes and a colourise button. <a href="https://www.youtube.com/watch?v=XU7KrmY6Dcc">Watch the demo</a>.</p></div>
+</section>
+
+</main>
+<a class="next" href="washnet.html"><span><i>Next project</i><b>WASHNet</b><i>A province’s water and sanitation work</i></span><img src="img/washnet.jpg" loading="lazy" alt=""></a>
+<footer class="end"><a href="index.html">All projects</a><a href="mailto:ijazzia99@gmail.com">ijazzia99@gmail.com</a><a href="https://github.com/ijazzia7">GitHub</a><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></footer>
+<script src="page.js"></script>
+<script>
+{
+
+const $=id=>document.getElementById(id),w=$('w');
+w.addEventListener('input',()=>$('wipe').style.setProperty('--x',w.value+'%'));
+/* the outline step from my notebook: grey, Sobel across, Sobel down, combine, invert */
+const S=300,a=$('src').getContext('2d',{willReadFrequently:true}),b=$('out').getContext('2d');
+function outline(){const d=a.getImageData(0,0,S,S).data,g=new Float32Array(S*S),m=new Float32Array(S*S);let hi=1e-6;
+  for(let k=0;k<S*S;k++)g[k]=(.299*d[k*4]+.587*d[k*4+1]+.114*d[k*4+2])/255;
+  for(let y=1;y<S-1;y++)for(let x=1;x<S-1;x++){const i=y*S+x,A=g[i-S-1],B=g[i-S],C=g[i-S+1],D=g[i-1],E=g[i+1],F=g[i+S-1],G=g[i+S],H=g[i+S+1];
+    const v=Math.hypot(C+2*E+H-A-2*D-F,F+2*G+H-A-2*B-C);m[i]=v;if(v>hi)hi=v}
+  const o=b.createImageData(S,S);for(let k=0;k<S*S;k++){const v=255*(1-m[k]/hi);o.data.set([v,v,v,255],k*4)}b.putImageData(o,0,0)}
+const DRAW={Leaf(c){c.fillStyle='#1f9d55';c.beginPath();c.moveTo(60,240);c.bezierCurveTo(40,90,150,40,250,50);c.bezierCurveTo(255,170,190,260,60,240);c.fill();c.strokeStyle='#fff';c.lineWidth=12;c.lineCap='round';c.beginPath();c.moveTo(60,240);c.quadraticCurveTo(130,150,200,105);c.stroke()},
+Wave(c){['#0d2b66','#2f6df6','#7fb2ff'].forEach((f,i)=>{c.fillStyle=f;c.save();c.beginPath();c.arc(150,150,112,0,7);c.clip();c.beginPath();c.moveTo(0,110+i*48);for(let x=0;x<=300;x+=6)c.lineTo(x,110+i*48+18*Math.sin(x/34+i));c.lineTo(300,300);c.lineTo(0,300);c.fill();c.restore()})},
+Rings(c){[['#ec2a79',105,120],['#ffb021',195,120],['#4b1fb8',150,195]].forEach(([f,x,y])=>{c.strokeStyle=f;c.lineWidth=26;c.beginPath();c.arc(x,y,55,0,7);c.stroke()})}};
+function use(f){a.fillStyle='#fff';a.fillRect(0,0,S,S);f(a);outline()}
+$('sam').innerHTML=Object.keys(DRAW).map(k=>`<button class="pill" type="button" data-s="${k}">${k}</button>`).join('');
+const press=k=>[...$('sam').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===k));
+$('sam').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.s;if(k){use(DRAW[k]);press(k)}});
+$('up').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),g=new Image;g.src=u;try{await g.decode();const k=Math.min(280/g.naturalWidth,280/g.naturalHeight),W=g.naturalWidth*k,H=g.naturalHeight*k;use(c=>c.drawImage(g,(S-W)/2,(S-H)/2,W,H));press('')}catch{}URL.revokeObjectURL(u)});
+use(DRAW.Wave);press('Wave');
+
+}
+</script>
+</body>
+</html>
