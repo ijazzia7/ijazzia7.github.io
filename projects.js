@@ -8,8 +8,10 @@
        date, note   short words under the name
        picture      a wide .jpg (about 1440 x 500) or a silent .mp4
        link         where "See this project" goes
-       focus        optional, 0 to 1: which part to keep on a phone (0 left, 1 right)
+       focus        optional, 0 to 1: which part to keep when it is cropped (0 left, 1 right)
        focusY       optional, 0 to 1: which part to keep when the strip is short (0 top, 1 bottom)
+       zoom         optional, 1.4 shows it bigger and crops more
+       from         optional: the second a video starts at
        lift         optional, below 1 brightens a dark picture
    list: adds the project to "More research and models".
        text, picture (about 960 x 480), link, label
@@ -65,7 +67,7 @@ const PROJECTS = [
     name: 'Drawlore', page: 'drawlore.html', logo: 'img/logo-drawlore.png',
     timeline: {
       date: 'Aug 2026', note: 'Videos that draw themselves',
-      picture: 'img/hero-drawlore.mp4', link: '#products', focus: 0.5, focusY: 0.8
+      picture: 'img/hero-drawlore.mp4', link: '#products', zoom: 1.4, focus: 1, focusY: 0.92, from: 3.4
     }
   },
   {

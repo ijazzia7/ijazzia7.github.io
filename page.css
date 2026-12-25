@@ -18,7 +18,7 @@ h2{font-weight:800;font-stretch:122%;font-size:clamp(1.53rem,2.29vw,2.29rem);lin
 h3{font-weight:760;font-stretch:114%;font-size:clamp(1.2rem,1.7vw,1.6rem);line-height:1.15;letter-spacing:-.012em}
 .lead{font-size:clamp(17px,1.3vw,19px);line-height:1.5;max-width:56ch}
 .small{font-size:15px;color:var(--soft);max-width:62ch}
-.wrap{padding:clamp(44px,5vw,76px) var(--pad)}
+.wrap{padding:clamp(38px,4.2vw,64px) var(--pad)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(28px,5vw,90px);align-items:center}
 .two.top0{align-items:start}
 .txt{display:grid;gap:18px;justify-items:start}.txt>p{max-width:62ch}
@@ -29,7 +29,7 @@ h3{font-weight:760;font-stretch:114%;font-size:clamp(1.2rem,1.7vw,1.6rem);line-h
 .btn{background:var(--ink);border-color:var(--ink);color:var(--paper)}.btn:hover{background:var(--hot);border-color:var(--hot);color:#fff}
 .pill[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px clamp(28px,5vw,90px);align-items:end}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px clamp(28px,5vw,90px);align-items:start}
 .steps{margin:0;padding:0;list-style:none;display:grid;gap:0}
 .steps li{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:4px 28px}
 input[type=range]{appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0;display:block}
@@ -49,3 +49,5 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--ink)
 @media(max-width:860px){.two,.head{grid-template-columns:minmax(0,1fr)}.next{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top nav{gap:0 12px;width:100%;justify-content:space-between}.top a{font-size:15px}.steps li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media(max-width:600px){.top{padding:8px var(--pad) 2px;gap:0}.top .me{min-height:34px}.top nav a{min-height:42px}.steps li{padding:14px 0}.txt{gap:14px}.facts{gap:10px 20px}.facts li{flex:1 1 42%}.facts,.facts b{font-size:15px}.next img{height:170px}}

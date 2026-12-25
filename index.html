@@ -43,16 +43,18 @@ a:hover{color:var(--violet)}
 <main>
 <style>
 /* The first screen: who I am, then the noise, then the timeline, all without scrolling. */
-.first{display:grid;grid-template:"h intro" minmax(auto,1fr) "field field" minmax(0,26vw) "line line" auto "ctl ctl" auto/minmax(0,1.62fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);height:clamp(560px,calc(100svh - 58px),760px)}
-h1{grid-area:h;align-self:end;margin:0;padding:clamp(6px,1.6vh,20px) 0 0 var(--pad);font-weight:820;font-stretch:125%;font-size:clamp(1.9rem,3.55vw,3.35rem);line-height:1.02;letter-spacing:-.033em}
+.first{--photo:clamp(260px,30vw,430px);display:grid;grid-template:"hello me" minmax(auto,1fr) "field me" minmax(0,min(23vw,38svh)) "line line" auto "ctl ctl" auto/minmax(0,1fr) calc(var(--photo) + var(--pad));height:clamp(540px,calc(100svh - 72px),min(780px,30vw + 330px))}
+.hello{grid-area:hello;align-self:center;padding:0 clamp(16px,2vw,32px) 0 var(--pad)}
+.me{grid-area:me;margin:4px var(--pad) 18px 0;position:relative}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 40%;display:block}
+h1{margin:0;font-weight:820;font-stretch:125%;font-size:clamp(1.8rem,3.5vw,3.15rem);line-height:1.02;letter-spacing:-.033em}
 h1 span{display:block;text-wrap:balance}
-.intro{grid-area:intro;align-self:end;display:grid;gap:8px;padding:clamp(6px,1.6vh,20px) var(--pad) 0 0}
-.intro p{margin:0;font-size:16px;line-height:1.5}
+.intro{margin:clamp(12px,2.2vh,22px) 0 clamp(6px,1.2vh,12px);max-width:56ch;font-size:clamp(16px,1.2vw,17.5px);line-height:1.5}
 .links{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:0;list-style:none}
 .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px}
 .links .main{background:var(--ink);color:var(--paper);min-height:38px;margin:3px 0;padding:0 15px;text-decoration:none}
 .links .main:hover{background:var(--violet);color:#fff}
-.field{grid-area:field;position:relative;width:100%;min-height:0;margin-top:clamp(12px,2.2vh,24px);overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.field{grid-area:field;position:relative;width:100%;min-height:0;overflow:hidden;touch-action:pan-y;cursor:crosshair}
 .field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .line{grid-area:line;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 14px;margin:0;padding:0 var(--pad);list-style:none}
 .line button{position:relative;display:block;width:100%;min-height:44px;padding:11px 0 4px;border:0;background:none;color:var(--soft);font:400 13.5px/1.35 "Mona Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
@@ -64,20 +66,24 @@ h1 span{display:block;text-wrap:balance}
 .ctl{grid-area:ctl;display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;padding:0 var(--pad) 6px;font-size:14.5px}
 .ctl a,.ctl button{min-height:44px;display:inline-flex;align-items:center;font:600 14.5px/1.2 "Mona Sans",system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 .ctl button:hover{color:var(--violet)}
+@media(min-width:1560px){.field{margin-left:var(--pad);width:auto}}
 @media(max-width:1000px){
   .line{grid-auto-columns:max-content;gap:0 22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none}
   .line::-webkit-scrollbar{display:none}.line li{scroll-snap-align:start;min-width:130px}
 }
 @media(max-width:800px){
-  .first{display:flex;flex-direction:column;height:auto}
-  h1{order:0;align-self:stretch;padding:8px var(--pad) 0;font-size:clamp(1.35rem,6.5vw,3rem)}
-  .field{height:clamp(200px,58vw,340px);flex:none;margin-top:16px}.line,.ctl{order:2}.field{order:1}.intro{order:3;align-self:stretch;padding:10px var(--pad) 34px}
+  .first{height:auto;grid-template:"h h" auto "me p" auto "links links" auto "field field" clamp(180px,50vw,320px) "line line" auto "ctl ctl" auto/calc(var(--pad) + clamp(136px,37vw,260px)) minmax(0,1fr)}
+  .hello{display:contents}
+  h1{grid-area:h;padding:4px var(--pad) 0;font-size:clamp(1.35rem,6.5vw,3rem)}
+  .me{margin:14px 0 0 var(--pad)}.me img{position:static;height:auto;aspect-ratio:1000/1375}
+  .intro{grid-area:p;align-self:center;margin:14px 0 0;padding:0 var(--pad) 0 14px;font-size:clamp(14.5px,3.9vw,18px);line-height:1.42}
+  .links{grid-area:links;gap:0 15px;padding:8px var(--pad) 6px}.links a{font-size:14.5px}.links .main{padding:0 12px}
 }
 </style>
 <section class="first" aria-label="Introduction and timeline of my projects">
-  <h1><span>I teach machines to see.</span><span>Then I teach them to draw.</span></h1>
-  <div class="intro">
-    <p>I’m an AI researcher and builder in Islamabad, Pakistan. I made Comiker and Drawlore, and wrote a paper on judging generated X-rays. I’m open to Master’s programmes, research and AI roles.</p>
+  <div class="hello">
+    <h1><span>I teach machines to see.</span><span>Then I teach them to draw.</span></h1>
+    <p class="intro">I’m an AI researcher and builder in Islamabad, Pakistan. I made Comiker and Drawlore, and wrote a paper on judging generated X-rays. I’m open to Master’s programmes, research and AI roles.</p>
     <ul class="links">
       <li><a class="main" href="https://doi.org/10.5281/zenodo.24461167">Read the paper</a></li>
       <li><a href="cv.html">My CV</a></li>
@@ -85,6 +91,7 @@ h1 span{display:block;text-wrap:balance}
       <li><a href="https://www.linkedin.com/in/ijaz-ulhaq-634ba619b/">LinkedIn</a></li>
     </ul>
   </div>
+  <div class="me"><img src="img/ijaz.jpg" width="1000" height="1375" alt="Ijaz Ul Haq in a navy suit and tie, outdoors in front of a stone wall"></div>
   <div class="field" id="field"><canvas id="gl" role="img" aria-label="Noise that forms into a picture from each project on the timeline"></canvas></div>
   <ol class="line" id="line"></ol>
   <div class="ctl"><span id="now"></span><a id="see" href="#research">See this project</a><button id="hold" type="button">Pause</button></div>
@@ -93,7 +100,7 @@ h1 span{display:block;text-wrap:balance}
 
 
 <style>
-.wrap{padding:clamp(46px,5vw,78px) var(--pad);scroll-margin-top:0}
+.wrap{padding:clamp(38px,4vw,60px) var(--pad);scroll-margin-top:0}
 h2{margin:0;font-weight:800;font-stretch:122%;font-size:clamp(1.62rem,2.54vw,2.67rem);line-height:1.02;letter-spacing:-.028em;text-wrap:balance;max-width:19ch}
 .logo{width:clamp(52px,5.4vw,84px);height:clamp(52px,5.4vw,84px);border-radius:22%;display:block;flex:none}
 .brand{display:flex;gap:clamp(14px,1.8vw,28px);align-items:flex-start}
@@ -105,10 +112,10 @@ h3{margin:0;font-weight:760;font-stretch:114%;font-size:clamp(1.17rem,1.24vw,1.3
 .pill{min-height:44px;padding:8px 16px;border:1.5px solid currentColor;background:none;color:inherit;font:600 15px/1.2 "Mona Sans",system-ui,sans-serif;cursor:pointer}
 .pill[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
-.paper{border-top:1.5px solid var(--ink)}
-.paper .head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,90px);align-items:end}
+.paper{border-top:1.5px solid var(--ink)}.paper h2{font-size:clamp(1.62rem,3.1vw,2.9rem)}
+.paper .head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,90px);align-items:start}
 .paper .head div{display:grid;gap:14px}
-.test{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px clamp(28px,5vw,90px);margin-top:clamp(40px,5vw,72px);align-items:start}
+.test{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px clamp(28px,5vw,90px);margin-top:clamp(32px,3.6vw,52px);align-items:start}
 .pairs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
 .bar{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 16px;align-items:center;margin-bottom:14px}
 .bar b{font-weight:650;font-size:16px}
@@ -268,7 +275,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 
 <style>
 .comic{background:#0a0705;color:#f5f0e8;--soft:#bdb4a6;padding-inline:0;overflow:hidden}
-.comic .head{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px clamp(28px,5vw,90px);align-items:end}
+.comic .head{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px clamp(28px,5vw,90px);align-items:start}
 .comic a:hover{color:#f5c842}.comic :focus-visible{outline-color:#f5c842}
 .strip{display:flex;gap:clamp(14px,1.8vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:clamp(28px,4vw,52px) var(--pad) 18px;margin:0;list-style:none;scrollbar-color:#f5c842 #2a221a}
 .strip li{flex:0 0 min(70vw,280px);scroll-snap-align:start}
@@ -368,10 +375,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 <dialog class="pop" id="pop" aria-labelledby="popName"><img id="popPic" alt=""><div><h3 id="popName"></h3><p class="small" id="popTag"></p><div id="popText"></div><div class="row"><a class="go" id="popLink">Visit the site</a><button class="pill" type="button" id="popClose">Close</button></div></div></dialog>
 
 <style>
-.about{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px clamp(28px,5vw,90px);align-items:start}
-.about img{width:100%;max-width:380px;height:auto;display:block}
+.about{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px clamp(28px,5vw,90px);align-items:start}
 .about .txt{display:grid;gap:22px}
-.jobs{margin:8px 0 0;padding:0;list-style:none}
+.jobs{margin:0;padding:0;list-style:none}
 .jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 0;border-top:1px solid var(--line)}
 .jobs b{font-weight:680}.jobs span{color:var(--soft)}
 .jobs span:nth-child(3){grid-column:1/-1}
@@ -381,10 +387,16 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 @media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}.jobs li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="wrap about" id="about">
-  <img src="img/ijaz.jpg" width="838" height="1152" loading="lazy" alt="Ijaz Ul Haq in a navy suit and tie, outdoors in front of a stone wall">
   <div class="txt">
     <h2>I like the whole path, from odd idea to working thing.</h2>
     <p class="lead">I studied data science in Peshawar and now live in Islamabad. On the research side I care about how we judge generated images. On the product side I build tools that make pictures people want to look at. Each side keeps the other honest.</p>
+    <div class="facts">
+      <div><h3>Education</h3><p>BSc Data Science, Institute of Management Sciences, Peshawar, 2021 to 2025. CGPA 3.65 of 4.00 with distinction, on a merit scholarship throughout.</p></div>
+      <div><h3>Languages</h3><p>English (IELTS Academic 8.5), Urdu and Pashto.</p></div>
+      <div><h3>Tools</h3><p>Python, PyTorch, TensorFlow, LangChain, Flask, React Native, PostgreSQL, Docker, AWS and GCP.</p></div>
+      <div><h3>Certificates</h3><p><a href="https://www.coursera.org/account/accomplishments/verify/BMKP7RDH5Z5P">Sequence Models</a>, <a href="https://www.coursera.org/account/accomplishments/verify/M84S5EGGW6K8">Linear Algebra for ML</a>, <a href="https://www.coursera.org/account/accomplishments/verify/ELK6YPMBNGML">TensorFlow</a> and <a href="https://www.coursera.org/account/accomplishments/verify/V5VD2H8URUZC">Statistics with Python</a>.</p></div>
+    </div>
+  </div>
     <ul class="jobs">
       <li><b>Founder, Drawlore</b><span>Aug 2026 to now</span></li>
       <li><b>Founder, Comiker</b><span>Apr 2026 to now</span></li>
@@ -393,13 +405,6 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
       <li><b>Research Assistant</b><span>Aug to Nov 2025</span><span>Centre for Disaster Preparedness and Management, University of Peshawar</span></li>
       <li><b>Data Scientist</b><span>Oct 2024 to Jul 2025</span><span>QuickEase. Recommendation and prediction models, RAG chatbots, data pipelines on AWS and GCP</span></li>
     </ul>
-    <div class="facts">
-      <div><h3>Education</h3><p>BSc Data Science, Institute of Management Sciences, Peshawar, 2021 to 2025. CGPA 3.65 of 4.00 with distinction, on a merit scholarship throughout.</p></div>
-      <div><h3>Languages</h3><p>English (IELTS Academic 8.5), Urdu and Pashto.</p></div>
-      <div><h3>Tools</h3><p>Python, PyTorch, TensorFlow, LangChain, Flask, React Native, PostgreSQL, Docker, AWS and GCP.</p></div>
-      <div><h3>Certificates</h3><p><a href="https://www.coursera.org/account/accomplishments/verify/BMKP7RDH5Z5P">Sequence Models</a>, <a href="https://www.coursera.org/account/accomplishments/verify/M84S5EGGW6K8">Linear Algebra for ML</a>, <a href="https://www.coursera.org/account/accomplishments/verify/ELK6YPMBNGML">TensorFlow</a> and <a href="https://www.coursera.org/account/accomplishments/verify/V5VD2H8URUZC">Statistics with Python</a>.</p></div>
-    </div>
-  </div>
 </section>
 </main>
 
@@ -414,6 +419,20 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;background:#fff;borde
 .topics a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;background:#fff;color:#0c0d10;font-weight:650;text-decoration:none}.topics a:hover{background:#ffb021;color:#0c0d10}
 .copy{display:flex;align-items:center;min-height:44px;margin-top:16px;padding:0;border:0;background:none;color:inherit;font:600 16px/1.2 "Mona Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}.copy:hover{color:#ffb021}
 .end li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+/* Phone: shorter page, rows you swipe instead of tall stacks */
+@media(max-width:600px){
+  #now{flex:1 0 100%}
+  .top{padding:8px var(--pad) 2px;gap:0}.top strong{line-height:34px}.top a{min-height:42px}
+  .pairs,.draw .row,.list{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:none}
+  .pairs::-webkit-scrollbar,.draw .row::-webkit-scrollbar,.list::-webkit-scrollbar{display:none}
+  .pairs>*,.draw .row>*{flex:none;scroll-snap-align:start}
+  .draw .stage{justify-items:stretch}.draw .stage video{max-width:290px}
+  .list{gap:16px;align-items:start}.list li{flex:0 0 80%;scroll-snap-align:start;gap:12px;align-content:start}.list p{font-size:15.5px}
+  .flood figure{display:none}
+  .sites{grid-template-columns:1fr 1fr;gap:16px}.sites b{font-size:1.02rem}
+  .topics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.topics a{padding:8px 12px;font-size:15px}
+  .end ul{gap:0 20px;margin-top:26px}
+}
 </style>
 <footer class="end" id="contact">
   <h2>Write to me</h2>
@@ -467,7 +486,7 @@ function go(k){
   if(k===i&&next<0){t=Math.max(t,FORM);return}
   next=k;out=0;
 }
-function enter(){next=-1;t=0;mark();load(stops[i]).then(()=>{if(stops[i].el)draw();if(still)frame(0)});load(stops[(i+1)%stops.length])}
+function enter(){next=-1;t=0;mark();load(stops[i]).then(()=>{const s=stops[i];if(s.from&&s.live&&!still)s.el.currentTime=s.from;if(s.el)draw();if(still)frame(0)});load(stops[(i+1)%stops.length])}
 
 /* Pictures are fetched as blobs so the canvas may read them. */
 function load(s){
@@ -484,7 +503,7 @@ function load(s){
 const art=document.createElement('canvas'),ac=art.getContext('2d');let dirty=false;
 function draw(){
   const s=stops[i];if(!s.el||!s.w)return;
-  const k=Math.max(art.width/s.w,art.height/s.h),w=s.w*k,h=s.h*k;
+  const k=Math.max(art.width/s.w,art.height/s.h)*(s.zoom||1),w=s.w*k,h=s.h*k;
   ac.drawImage(s.el,(art.width-w)*(s.focus??.5),(art.height-h)*(s.focusY??.5),w,h);dirty=true;
 }
 
